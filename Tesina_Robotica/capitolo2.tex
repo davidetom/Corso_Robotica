@@ -1,0 +1,305 @@
+% =====================================================================
+% Capitolo 2 - Homework 2: pianificazione di traiettoria e inversione
+% cinematica del secondo ordine per il braccio sinistro di Reachy 2
+% (titolo impostato in main.tex con \capitolo{...}{capitolo2})
+% =====================================================================
+
+\chaptermark{Homework 2 - Inverse Kinematics}
+
+\section{Aggiornamento dei dati e calcolo degli Jacobiani}
+\label{sec:hw2-dati}
+
+Rispetto all'Homework~1, il testo aggiorna i limiti articolari dei giunti~5 e~6 e assegna la nuova configurazione iniziale $q_{0,\text{testo}} = [0,\ -\pi/3,\ -\pi/2,\ -\pi,\ 0,\ 0.6981,\ 0]^T$~rad.
+Applicando la relazione gi\`a ricavata nel Capitolo~\ref{cap:capitolo1} per la convenzione DH adottata ($x_4$ diretto dal gomito al polso e $a_4 = +0.28$~m),
+\[
+\theta_{\text{adottate}} = q_{\text{testo}} + [0,\ 0,\ 0,\ \pi,\ 0,\ -\pi,\ 0]^T,
+\]
+la configurazione iniziale diventa
+\[
+q_0 = \left[0,\ -\tfrac{\pi}{3},\ -\tfrac{\pi}{2},\ 0,\ 0,\ 0.6981 - \pi,\ 0\right]^T \text{rad},
+\]
+mentre per il giunto~6 l'intervallo $[0.1745,\ 2.9671]$~rad si trasla in $[-2.9671,\ -0.1745]$~rad. I limiti articolari complessivi adottati sono riportati in Tabella~\ref{tab:hw2-limiti}.
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{|c|c|c|}
+\hline
+Giunto & $q_{\min}$ (rad) & $q_{\max}$ (rad) \\
+\hline
+1 & $-\pi$ & $\pi$ \\
+2 & $-\pi/2$ & $\pi/2$ \\
+3 & $-4.7124$ & $\pi/2$ \\
+4 & $-0.6792$ & $1.6708$ \\
+5 & $-1.3963$ & $1.3963$ \\
+6 & $-2.9671$ & $-0.1745$ \\
+7 & $-\pi/2$ & $\pi/2$ \\
+\hline
+\end{tabular}
+\caption{Limiti articolari adottati nell'Homework~2.}
+\label{tab:hw2-limiti}
+\end{table}
+
+\noindent
+Per sostenere l'elevato numero di valutazioni richieste dall'inversione cinematica con passo $T = 0.001$~s, la funzione \texttt{calcola\_trasform\_mat(q)} \`e stata riscritta in forma puramente numerica (evitando la sostituzione simbolica \texttt{subs} usata nell'Homework~1) e da \texttt{direct\_kin} \`e stata rimossa la saturazione dei giunti ai limiti, cos\`i da verificare l'effettivo rispetto dei vincoli tramite il solo algoritmo di controllo.
+A partire dalle matrici omogenee $\{A_0^b, A_1^b, \dots, A_e^b\}$ sono state implementate le funzioni richieste:
+\begin{lstlisting}[language=Matlab]
+J  = geometric_jacobian(q);
+Ja = analytical_jacobian(q, 'ZYZ');   % oppure 'RPY'
+\end{lstlisting}
+dove \texttt{analytical\_jacobian} gestisce entrambi i set di angoli di Eulero e i rispettivi casi singolari di rappresentazione ($\sin\vartheta \le 10^{-6}$ per ZYZ, $\cos\vartheta \le 10^{-6}$ per RPY).
+
+\section{Pianificazione della traiettoria nello spazio operativo}
+\label{sec:hw2-traiettoria}
+
+La traiettoria desiderata nello spazio operativo $x_d(t) = [p_d(t)^T,\ \phi_d(t)^T]^T \in \mathbb{R}^6$ (con $\phi_d = [\gamma_d,\ \theta_d,\ \psi_d]^T$ angoli di Eulero ZYZ) \`e generata con passo $T = 0.001$~s dalla funzione:
+\begin{lstlisting}[language=Matlab]
+[xd, dxd, ddxd] = trajectory();
+\end{lstlisting}
+Sia per i segmenti rettilinei (\texttt{xd\_rettilinea.m}) sia per gli archi (\texttt{xd\_arco\_circ.m}) \`e stata adottata una legge oraria polinomiale di quinto grado normalizzata in $\tau = t / t_f \in [0, 1]$:
+\[
+\sigma(\tau) = 10\tau^3 - 15\tau^4 + 6\tau^5,
+\]
+che assicura continuit\`a di posa, velocit\`a e accelerazione ($\dot{\sigma}(0)=\dot{\sigma}(1)=0$, $\ddot{\sigma}(0)=\ddot{\sigma}(1)=0$) in ogni punto di raccordo. In ciascun segmento la variazione angolare $\Delta\phi$ \`e normalizzata in $[-\pi,\ \pi]^3$ tramite \texttt{atan2}, applicando infine \texttt{unwrap} sull'intera sequenza temporale per eliminare salti di $2\pi$.
+
+\noindent
+L'intero compito ha durata complessiva di $10.0$~s ($10\,001$ campioni, ponendo $t_f = 0.5$~s) ed \`e articolato nei dieci passi riassunti in Tabella~\ref{tab:hw2-fasi}, le cui scelte progettuali principali sono le seguenti:
+
+\begin{itemize}
+    \item \textbf{Posa di pre-saluto e archi di saluto (passi 1--6):} la posa di pre-saluto \`e definita nello spazio dei giunti da $q_{\text{pre}} = [-\pi/3, -1.42, -\pi/2, \pi/20, 0, -\pi/2, 0]^T$~rad, da cui si ricava $x_{\text{pre}}$ per cinematica diretta. I quattro archi del saluto (passi 2--6) sono costruiti nel piano dell'avambraccio ponendo il centro di rotazione nell'origine del gomito $O_3$ calcolata in $q_{\text{pre}}$ e facendo variare $q_3$ tra $-2\pi/3$~rad (finecorsa destro) e $-\pi/3$~rad (finecorsa sinistro).
+    \item \textbf{Orientamenti di presa e rilascio del cappello:} sul pompon del cappello $p_{\text{hat}} = [0.025,\ 0.75,\ 0.76]^T$~m e sulla testa del pupazzo di neve $p_{d,\text{hat}} = [0.65,\ 0.13,\ 0.99]^T$~m sono stati scelti rispettivamente gli orientamenti ZYZ
+    \[
+    \phi_{\text{cap}} = \left[\tfrac{4}{9}\pi,\ \tfrac{5}{9}\pi,\ -\tfrac{5}{6}\pi\right]^T \text{rad}, \qquad
+    \phi_{\text{head}} = \left[-\tfrac{\pi}{18},\ \tfrac{5}{9}\pi,\ -\tfrac{5}{6}\pi\right]^T \text{rad}.
+    \]
+    Mantenendo costanti $\theta = 100^\circ$ e $\psi = -150^\circ$ e variando solo il primo angolo $\gamma$ di $-90^\circ$ (da $+80^\circ$ a $-10^\circ$), la pinza compie una rotazione pura attorno all'asse verticale $z_b$: il cappello resta cos\`i sempre verticale durante il trasporto e il polso lavora ben distante dai limiti di $q_6$.
+    \item \textbf{Arco di presa (passo 7):} il collegamento diretto rettilineo da $x_{\text{pre}}$ a $x_{\text{cap}}$ avrebbe richiesto un'estensione del braccio incompatibile con il limite inferiore del gomito ($q_4 \ge -0.6792$~rad). Si \`e quindi adottato un arco circolare di centro $c_{\text{cap}} = [-0.20,\ 0.09,\ 0.96]^T$~m, allontanando leggermente il manipolatore dalla configurazione critica e mantenendolo in una zona ben raggiungibile. Al termine del passo ($t = 6.5$~s, campione \texttt{6501}) viene eseguito \texttt{graspObject()}.
+    \item \textbf{Arco di trasporto sulla testa (passo 8):} per trasferire il cappello da $x_{\text{cap}}$ a $x_{\text{head}}$ \`e stato progettato un arco circolare di centro $c_{\text{head}} = [0.23,\ 0.27,\ 0.71]^T$~m. Tale scelta innalza la quota massima della traiettoria, permettendo di scavalcare dall'alto il pupazzo di neve senza collisioni. Al termine del passo ($t = 8.0$~s, campione \texttt{8001}) viene chiamato \texttt{releaseObject()}.
+    \item \textbf{Rientro e sosta finale (passi 9--10):} dopo il ritorno rettilineo alla posa iniziale $x_0$ ($8.0 \to 9.0$~s), \`e stato aggiunto un decimo passo di durata $1.0$~s ($9.0 \to 10.0$~s) a riferimento costante $x_d(t) \equiv x_0$ ($\dot{x}_d = 0$, $\ddot{x}_d = 0$), utile per verificare nei grafici l'effettivo arresto di tutti i giunti a fine movimento.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{|c|c|c|l|l|}
+\hline
+Passo & Tempo (s) & Campioni & Tipo & Descrizione / Evento \\
+\hline
+1 & $0.0 \to 1.0$ & $1\text{--}1001$ & Rettilinea & $x_0 \to x_{\text{pre}}$ (portata in posa di saluto) \\
+2 & $1.0 \to 1.5$ & $1002\text{--}1501$ & Arco (centro $O_3$) & $x_{\text{pre}} \to x_{\text{dx}}$ (apertura saluto) \\
+3 & $1.5 \to 2.5$ & $1502\text{--}2501$ & Arco (centro $O_3$) & $x_{\text{dx}} \to x_{\text{sx}}$ (oscillazione saluto) \\
+4 & $2.5 \to 3.5$ & $2502\text{--}3501$ & Arco (centro $O_3$) & $x_{\text{sx}} \to x_{\text{dx}}$ (inversione simmetrica passo 3) \\
+5 & $3.5 \to 4.5$ & $3502\text{--}4501$ & Arco (centro $O_3$) & $x_{\text{dx}} \to x_{\text{sx}}$ (replica passo 3) \\
+6 & $4.5 \to 5.0$ & $4502\text{--}5001$ & Arco (centro $O_3$) & $x_{\text{sx}} \to x_{\text{pre}}$ (chiusura saluto) \\
+7 & $5.0 \to 6.5$ & $5002\text{--}6501$ & Arco (centro $c_{\text{cap}}$) & $x_{\text{pre}} \to x_{\text{cap}}$; \texttt{graspObject()} a $k = 6501$ \\
+8 & $6.5 \to 8.0$ & $6502\text{--}8001$ & Arco (centro $c_{\text{head}}$) & $x_{\text{cap}} \to x_{\text{head}}$; \texttt{releaseObject()} a $k = 8001$ \\
+9 & $8.0 \to 9.0$ & $8002\text{--}9001$ & Rettilinea & $x_{\text{head}} \to x_0$ (ritorno alla posa iniziale) \\
+10 & $9.0 \to 10.0$ & $9002\text{--}10001$ & Stazionaria & $x_0 \to x_0$ (verifica arresto giunti) \\
+\hline
+\end{tabular}
+\caption{Suddivisione temporale dei dieci passi della traiettoria pianificata.}
+\label{tab:hw2-fasi}
+\end{table}
+
+\noindent
+Il percorso tridimensionale complessivo nello spazio operativo \`e mostrato in Figura~\ref{fig:hw2-traj3d}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.90\textwidth]{images/hw2_traiettoria_3d.png}
+\caption[Traiettoria 3D dell'end-effector nello spazio operativo]{Traiettoria 3D dell'end-effector nello spazio operativo: confronto tra riferimento $x_d$ (tratteggiato) e traiettoria effettiva suddivisa per fasi, con indicazione dei punti notevoli $p_0$, $p_{\text{pre}}$, $p_{\text{hat}}$ e $p_{d,\text{hat}}$.}
+\label{fig:hw2-traj3d}
+\end{figure}
+
+\newpage
+\section{Inversione cinematica del secondo ordine}
+\label{sec:hw2-inversione}
+
+L'inversione cinematica in ciclo chiuso del secondo ordine \`e implementata nella funzione:
+\begin{lstlisting}[language=Matlab]
+[q, dq, ddq] = inverse_kin(q0, xd, dxd, ddxd);
+\end{lstlisting}
+con passo di campionamento $T = 0.001$~s, velocit\`a iniziale $\dot{q}(0) = 0$ e integrazione numerica di Eulero.
+
+\noindent
+Poich\'e il braccio ha $n = 7$ gradi di libert\`a su un compito di dimensione $m = 6$, per gestire il grado di ridondanza direttamente a livello delle accelerazioni articolari \`e stata adottata la formulazione proposta da Hsu, Hauser e Sastry~\cite{HSU1988}:
+\begin{equation}
+\ddot{q} = J_A^+ \left(\ddot{x}_d + K_D(\dot{x}_d - \dot{x}) + K_P e - \dot{J}_A \dot{q}\right) + \phi_N,
+\label{eq:hw2-ddq}
+\end{equation}
+dove la componente angolare dell'errore $e = x_d - x$ \`e riportata in $[-\pi,\ \pi]^3$, e il termine nello spazio nullo $\phi_N \in \mathcal{N}(J_A)$ \`e scelto come~\cite{HSU1988}:
+\begin{equation}
+\dot{e}_N = (I_7 - J_A^+ J_A)(g - \dot{q}), \qquad
+\phi_N = (I_7 - J_A^+ J_A)(\dot{g} + K_N \dot{e}_N) - \left(J_A^+ \dot{J}_A J_A^+ + \dot{J}_A^+\right) J_A (g - \dot{q}).
+\label{eq:hw2-phin}
+\end{equation}
+Tale legge disaccoppia il moto nello spazio operativo dal moto interno, garantendo sia la convergenza esponenziale dell'errore di inseguimento $e \to 0$ sia l'inseguimento nel nullo $\dot{e}_N \to 0$ di un vettore di velocit\`a desiderata $g(q, t) = -\nabla_q f(q, t)$. I guadagni sono stati tarati a $K_P = 10\,I_6$, $K_D = 2\,I_6$ e $K_N = 5\,I_7$; le derivate temporali $\dot{J}_A$ e $\dot{J}_A^+$ sono valutate numericamente lungo la direzione del moto ($J_A(q + h\dot{q})$ con $h = 10^{-6}$), mentre $\dot{g}$ \`e approssimata per differenze all'indietro su $T$ ($\dot{g}(0) = 0$).
+
+\noindent
+La funzione di costo secondaria $f(q, t) = f_{\text{lim}}(q) + f_{\text{saluto}}(q, t) + f_{\text{sing}}(q)$ implementata in \texttt{cost\_function.m} combina tre obiettivi:
+\begin{enumerate}
+    \item \textbf{Centratura rispetto ai limiti di giunto ($k_{\text{lim}} = 100$):}
+    \[
+    f_{\text{lim}}(q) = \frac{k_{\text{lim}}}{2n} \sum_{j=1}^{n} \left(\frac{q_j - q_{\text{mean},j}}{q_{\max,j} - q_{\min,j}}\right)^2, \qquad q_{\text{mean},j} = \frac{q_{\max,j} + q_{\min,j}}{2},
+    \]
+    con gradiente calcolato in forma analitica esatta.
+    \item \textbf{Mantenimento della postura durante il saluto ($k_{\text{saluto}} = 1$):}
+    \[
+    f_{\text{saluto}}(q, t) = \frac{1}{2} k_{\text{saluto}}\, \alpha(t)\, (q - q_{\text{pre}})^T W_{\text{saluto}} (q - q_{\text{pre}}),
+    \]
+    con $W_{\text{saluto}} = \operatorname{diag}(5,\ 5,\ 0,\ 5,\ 0.5,\ 0.5,\ 0.5)$ per mantenere pressoch\'e fissi spalla ($q_1, q_2$) e gomito ($q_4$) durante il saluto lasciando libero $q_3$. Per evitare discontinuit\`a su $g$ l'attivazione nell'intervallo $[1.0,\ 5.0]$~s \`e modulata tramite una finestra cosinusoidale $\alpha(t) \in [0, 1]$ di classe $C^1$.
+    \item \textbf{Allontanamento dalle singolarit\`a ($k_{\text{sing}} = 20$):} massimizzazione dell'indice di manipolabilit\`a sullo Jacobiano analitico,
+    \[
+    f_{\text{sing}}(q) = -k_{\text{sing}} \sqrt{\max\!\left(\det(J_A J_A^T),\, 0\right) + \varepsilon}, \qquad \varepsilon = 10^{-8},
+    \]
+    con gradiente valutato per differenze finite in avanti ($\delta = 10^{-5}$~rad) su ciascun giunto.
+\end{enumerate}
+
+\section{Risultati e confronto con e senza proiezione nel nullo}
+\label{sec:hw2-risultati}
+
+Per valutare l'efficacia della progettazione, l'algoritmo completo (\ref{eq:hw2-ddq})--(\ref{eq:hw2-phin}) \`e stato confrontato con l'inversione semplice a energia minima ($\phi_N = 0$). Nel caso senza proiezione nel nullo (e per alcuni grafici del caso con proiezione nel nullo) la sosta finale (passo~10) \`e stata prolungata fino a $15$~s proprio per evidenziare l'evoluzione asintotica dei giunti (e degli errori di inseguimento) a end-effector fermo. La Tabella~\ref{tab:hw2-confronto} sintetizza gli indicatori quantitativi nei due casi.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|l|c|c|}
+\hline
+Indicatore & Con proiezione nel nullo & Senza proiezione ($\phi_N = 0$) \\
+\hline
+$\max \lVert e_p \rVert$ (m) & $1.75 \times 10^{-3}$ & $3.1 \times 10^{-3}$ \\
+$\max \lVert e_\phi \rVert$ (rad) & $2.87 \times 10^{-3}$ & $2.5 \times 10^{-2}$ \\
+$\max \lVert \dot{e}_p \rVert$ (m/s) & $1.05 \times 10^{-2}$ & $1.5 \times 10^{-2}$ \\
+$\max \lVert \dot{e}_\phi \rVert$ (rad/s) & $1.66 \times 10^{-2}$ & $7.5 \times 10^{-2}$ \\
+$\max \lVert \ddot{e}_p \rVert$ (m/s$^2$) & $3.34 \times 10^{-2}$ & $4.3 \times 10^{-2}$ \\
+$\max \lVert \ddot{e}_\phi \rVert$ (rad/s$^2$) & $5.13 \times 10^{-2}$ & $2.9 \times 10^{-1}$ \\
+\hline
+$\max_j |\dot{q}_j|$ (rad/s) & $5.67$ & $9.2$ \\
+$\max_j |\ddot{q}_j|$ (rad/s$^2$) & $27.74$ & $62.0$ \\
+Arresto giunti a fine traiettoria ($t \ge 9$~s) & S\`i ($\dot{q} \to 0,\ \ddot{q} \to 0$) & No (moto interno persistente) \\
+Giunti entro $[q_{\min},\ q_{\max}]$ & $7 / 7$ & $2 / 7$ (violati $q_2, q_3, q_5, q_6, q_7$) \\
+$\min w(q)$ / $\min \sigma_{\min}(J_A)$ & $0.0178$ / $0.0709$ & $0.0130$ / $0.0558$ \\
+\hline
+\end{tabular}
+\caption{Confronto quantitativo tra inversione con e senza proiezione nello spazio nullo.}
+\label{tab:hw2-confronto}
+\end{table}
+
+\subsection{Inseguimento nello spazio operativo}
+\label{subsec:hw2-op}
+
+Le Figure~\ref{fig:hw2-op-posa} e~\ref{fig:hw2-op-velacc} riportano l'andamento di posa, velocit\`a e accelerazione nello spazio operativo con proiezione nel nullo: le curve effettive (ricostruite per cinematica diretta $\dot{x} = J_A \dot{q}$ e $\ddot{x} = J_A \ddot{q} + \dot{J}_A \dot{q}$) risultano sovrapposte ai riferimenti su tutto l'orizzonte di $10$~s e si azzerano regolarmente nella fase stazionaria finale.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{images/hw2_op_posa_nullo.png}
+\caption[Posizione, orientamento ed errori nello spazio operativo]{Posizione, angoli di Eulero ZYZ ed errori di inseguimento nello spazio operativo con proiezione nel nullo.}
+\label{fig:hw2-op-posa}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\textwidth]{images/hw2_op_vel_acc_nullo.png}
+\caption[Velocit\`a e accelerazioni nello spazio operativo]{Velocit\`a e accelerazioni lineari e angolari nello spazio operativo con proiezione nel nullo.}
+\label{fig:hw2-op-velacc}
+\end{figure}
+
+\noindent
+Il confronto dettagliato degli errori su posa, velocit\`a e accelerazione nei due casi \`e mostrato in Figura~\ref{fig:hw2-op-errori}. Con proiezione nel nullo (Figura~\ref{fig:hw2-op-errori-a}) l'errore massimo resta inferiore a $1.75 \times 10^{-3}$~m in posizione e a $2.87 \times 10^{-3}$~rad in orientamento: tale residuo \`e probabilmente dovuto unicamente alla discretizzazione di Eulero con passo $T = 1$~ms e raggiunge il massimo intorno a $t \approx 7.3$~s venendo subito riassorbito dall'azione PD. Senza proiezione nel nullo (Figura~\ref{fig:hw2-op-errori-b}), le velocit\`a articolari molto pi\`u elevate amplificano l'errore di discretizzazione facendo salire di quasi un ordine di grandezza l'errore angolare ($\sim 2.5 \times 10^{-2}$~rad) e lasciando oscillazioni residue anche per $t > 9$~s.
+
+\begin{figure}[p]
+\centering
+\begin{subfigure}[b]{0.84\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{images/hw2_op_errori_nullo.png}
+    \caption{Con proiezione nello spazio nullo ($0\text{--}10$~s).}
+    \label{fig:hw2-op-errori-a}
+\end{subfigure}
+\vspace{2mm}
+\begin{subfigure}[b]{0.84\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{images/hw2_op_errori_nonullo.png}
+    \caption{Senza proiezione nello spazio nullo ($0\text{--}15$~s).}
+    \label{fig:hw2-op-errori-b}
+\end{subfigure}
+\caption[Confronto degli errori nello spazio operativo]{Errori di posizione, orientamento, velocit\`a e accelerazione nello spazio operativo: confronto con e senza proiezione nel nullo.}
+\label{fig:hw2-op-errori}
+\end{figure}
+
+\newpage
+\subsection{Spazio dei giunti e rispetto dei limiti articolari}
+\label{subsec:hw2-giunti}
+
+La differenza strutturale tra i due schemi emerge nello spazio dei giunti (Figure~\ref{fig:hw2-giunti} e~\ref{fig:hw2-limiti}):
+\begin{itemize}
+    \item \textbf{Con proiezione nel nullo} (Figure~\ref{fig:hw2-giunti-a} e~\ref{fig:hw2-limiti-a}): tutti e sette i giunti rimangono sempre entro $[q_{\min},\ q_{\max}]$ (con margine minimo di $0.173$~rad su $q_2$ durante il saluto e di $0.639$~rad su $q_4$). Tra $1$ e $5$~s il termine $f_{\text{saluto}}$ mantiene quasi fermi spalla e gomito ($q_1, q_2, q_4$) concentrando il moto su $q_3$; il picco dinamico nell'intero movimento \`e limitato a $|\dot{q}|_{\max} = 5.67$~rad/s e $|\ddot{q}|_{\max} = 27.74$~rad/s$^2$ durante lo scavalcamento del pupazzo (passo~8). Infine, nel decimo passo ($t \in [9,\ 10]$~s), lo smorzamento nel nullo porta rapidamente a zero velocit\`a e accelerazioni di tutti i giunti, che si arrestano completamente.
+    \item \textbf{Senza proiezione nel nullo} (Figure~\ref{fig:hw2-giunti-b} e~\ref{fig:hw2-limiti-b}): in assenza di $\phi_N$, le componenti di velocit\`a articolare appartenenti a $\mathcal{N}(J_A)$ sono inosservabili dall'uscita operativa e prive di smorzamento~\cite{HSU1988}. Di conseguenza, cinque giunti su sette ($q_2, q_3, q_5, q_6, q_7$) violano i limiti fisici, le accelerazioni raggiungono picchi di $62$~rad/s$^2$ e, anche dopo la fine del movimento desiderato ($t \ge 9$~s), i giunti non si fermano mai: permane un moto interno con velocit\`a di circa $\pm 4$~rad/s che genera oscillazioni indefinite su $q_1, q_2, q_6, q_7$ e una deriva illimitata su $q_3$ (fino a $-12.5$~rad) e $q_5$ (oltre $+20$~rad).
+\end{itemize}
+
+\begin{figure}[p]
+\centering
+\begin{subfigure}[b]{0.84\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{images/hw2_giunti_nullo.png}
+    \caption{Con proiezione nello spazio nullo ($0\text{--}10$~s).}
+    \label{fig:hw2-giunti-a}
+\end{subfigure}
+\vspace{2mm}
+\begin{subfigure}[b]{0.84\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{images/hw2_giunti_nonullo.png}
+    \caption{Senza proiezione nello spazio nullo ($0\text{--}15$~s).}
+    \label{fig:hw2-giunti-b}
+\end{subfigure}
+\caption[Confronto di posizioni, velocit\`a e accelerazioni ai giunti]{Evoluzione di $q$, $\dot{q}$ e $\ddot{q}$: confronto con e senza proiezione nello spazio nullo (con arresto completo in $[9,\ 10]$~s solo nel primo caso).}
+\label{fig:hw2-giunti}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\begin{subfigure}[b]{0.84\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{images/hw2_limiti_nullo.png}
+    \caption{Con proiezione nello spazio nullo ($7/7$ giunti nei limiti).}
+    \label{fig:hw2-limiti-a}
+\end{subfigure}
+\vspace{2mm}
+\begin{subfigure}[b]{0.84\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{images/hw2_limiti_nonullo.png}
+    \caption{Senza proiezione nel nullo (violati $q_2, q_3, q_5, q_6, q_7$).}
+    \label{fig:hw2-limiti-b}
+\end{subfigure}
+\caption[Verifica del rispetto dei limiti di giunto]{Confronto delle traiettorie articolari con i limiti $q_{\min}$ e $q_{\max}$ (tratteggiati in rosso).}
+\label{fig:hw2-limiti}
+\end{figure}
+
+\clearpage
+\subsection{\texorpdfstring{Analisi di manipolabilit\`a e singolarit\`a}{Analisi di manipolabilita e singolarita}}
+\label{subsec:hw2-singolarita}
+
+La Figura~\ref{fig:hw2-sing} riporta l'evoluzione di $\det(J_A J_A^T)$, dell'indice di manipolabilit\`a $w(q) = \sqrt{\det(J_A J_A^T)}$ e del valore singolare minimo $\sigma_{\min}(J_A)$. Con proiezione nel nullo (Figura~\ref{fig:hw2-sing-a}) tutte le grandezze si mantengono strettamente positive lungo l'intera traiettoria ($w(q) \ge 0.0178$, $\sigma_{\min}(J_A) \ge 0.0709$), confermando l'assenza sia di singolarit\`a cinematiche sia di singolarit\`a di rappresentazione ZYZ ($\theta$ sempre distante da $0$ e $\pi$).
+
+\noindent
+Il minimo locale osservabile intorno a $t \approx 7.23$~s (passo~8) ha una chiara interpretazione geometrica: per scavalcare dall'alto il pupazzo di neve, il braccio si solleva portando temporaneamente il giunto~2 fino a $q_2 \approx -0.51$~rad, avvicinandosi parzialmente alla direzione della singolarit\`a di spalla ($q_2 = 0$). La combinazione tra la scelta del centro dell'arco $c_{\text{head}}$ e il termine repulsivo $f_{\text{sing}}(q)$ mantiene comunque un margine superiore rispetto al caso senza proiezione (Figura~\ref{fig:hw2-sing-b}, dove $w(q)$ scende a $0.0130$, $\sigma_{\min}(J_A)$ a $0.0558$ e gli indici continuano a oscillare indefinitamente dopo $t = 9$~s per effetto del moto interno non smorzato).
+
+\begin{figure}[p]
+\centering
+\begin{subfigure}[b]{0.84\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{images/hw2_singolarita_nullo.png}
+    \caption{Con proiezione nello spazio nullo ($0\text{--}10$~s).}
+    \label{fig:hw2-sing-a}
+\end{subfigure}
+\vspace{2mm}
+\begin{subfigure}[b]{0.84\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{images/hw2_singolarita_nonullo.png}
+    \caption{Senza proiezione nello spazio nullo ($0\text{--}15$~s).}
+    \label{fig:hw2-sing-b}
+\end{subfigure}
+\caption[Analisi di manipolabilit\`a e singolarit\`a dello Jacobiano analitico]{Andamento di $\det(J_A J_A^T)$, dell'indice di manipolabilit\`a $w(q)$ e di $\sigma_{\min}(J_A)$ con e senza proiezione nel nullo.}
+\label{fig:hw2-sing}
+\end{figure}

@@ -17,7 +17,7 @@ function [f, grad_f] = cost_function(q, t, Ja)
     % Finestra temporale del saluto (passi 2 -> 6 in trajectory.m: t in [1, 5] s)
     t_wave_start = 1.0;
     t_wave_end   = 5.0;
-    t_ramp       = 0.25;   % durata rampa liscia
+    t_ramp       = 0.25;   % durata rampa
 
     % Passo per differenze finite del termine di singolarita'
     delta   = 1e-5;      % variazione per calcolo delle derivate parziali

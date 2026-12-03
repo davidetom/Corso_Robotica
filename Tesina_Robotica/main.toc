@@ -2,12 +2,19 @@
 \babel@toc {italian}{}\relax 
 \contentsline {chapter}{Introduzione}{ii}{chapter*.2}%
 \contentsline {chapter}{Indice}{iii}{chapter*.3}%
-\contentsline {chapter}{Elenco delle figure}{iv}{chapter*.4}%
+\contentsline {chapter}{Elenco delle figure}{v}{chapter*.4}%
 \contentsline {chapter}{\chapternumberline {1}Homework 1 - Direct Kinematics}{1}{chapter.1}%
 \contentsline {section}{\numberline {1.1}Scelta delle terne DH}{1}{section.1.1}%
 \contentsline {section}{\numberline {1.2}Confronto con le terne implicite nel testo}{3}{section.1.2}%
 \contentsline {section}{\numberline {1.3}Cinematica diretta}{5}{section.1.3}%
 \contentsline {section}{\numberline {1.4}Validazione}{6}{section.1.4}%
-\contentsline {chapter}{\chapternumberline {2}Homework 2 -}{7}{chapter.2}%
-\contentsline {chapter}{\chapternumberline {3}Homework 3 -}{8}{chapter.3}%
-\contentsline {chapter}{\chapternumberline {4}Homework 4 -}{9}{chapter.4}%
+\contentsline {chapter}{\chapternumberline {2}Homework 2 - Inverse Kinematics and Trajectory Planning}{7}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Aggiornamento dei dati e calcolo degli Jacobiani}{7}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Pianificazione della traiettoria nello spazio operativo}{8}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Inversione cinematica del secondo ordine}{12}{section.2.3}%
+\contentsline {section}{\numberline {2.4}Risultati e confronto con e senza proiezione nel nullo}{13}{section.2.4}%
+\contentsline {subsection}{\numberline {2.4.1}Inseguimento nello spazio operativo}{14}{subsection.2.4.1}%
+\contentsline {subsection}{\numberline {2.4.2}Spazio dei giunti e rispetto dei limiti articolari}{17}{subsection.2.4.2}%
+\contentsline {subsection}{\numberline {2.4.3}Analisi di manipolabilit\`a e singolarit\`a}{20}{subsection.2.4.3}%
+\contentsline {chapter}{\chapternumberline {3}Homework 3 -}{22}{chapter.3}%
+\contentsline {chapter}{Bibliografia}{23}{chapter*.22}%

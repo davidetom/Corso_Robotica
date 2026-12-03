@@ -3,7 +3,6 @@ function [xd, dxd, ddxd] = xd_rettilinea(x_start, x_goal, tf, t_step)
     % dati traiettoria della posizione
     pos0 = x_start(1:3);
     delta_pos = x_goal(1:3) - x_start(1:3);
-    L = norm(delta_pos);
 
     % dati traiettoria dell'orientamento
     phi0 = x_start(4:6);

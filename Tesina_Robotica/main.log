@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.24.0 (TeX Live 2026)  (format=lualatex 2026.9.12)  27 OCT 2026 00:34
+This is LuaHBTeX, Version 1.24.0 (TeX Live 2026)  (format=lualatex 2026.9.12)  3 DEC 2026 19:48
  restricted system commands enabled.
 **main.tex
 (./main.tex
@@ -1157,7 +1157,7 @@ Package hyperref Info: Link coloring ON on input line 102.
 
 \openout4 = main.out
 \c@lstlisting=\count394
-<images/uniroma3-logo.png, id=48, 72.27pt x 16.1403pt>
+<images/uniroma3-logo.png, id=76, 72.27pt x 16.1403pt>
 File: images/uniroma3-logo.png Graphic file (type png)
 <use images/uniroma3-logo.png>
 Package luatex.def Info: images/uniroma3-logo.png  used on input line 105.
@@ -1183,13 +1183,13 @@ LaTeX Font Info:    Trying to load font information for U+msb on input line 3.
 
 (/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
-)) [3]
-(./main.lof) [4
+) [3]) [4]
+(./main.lof) [5
 
 ]
 Capitolo 1.
 (./capitolo1.tex
-<images/terne_dh_convenzione.pdf, id=92, 517.16412pt x 573.98993pt>
+<images/terne_dh_convenzione.pdf, id=146, 517.16412pt x 573.98993pt>
 File: images/terne_dh_convenzione.pdf Graphic file (type pdf)
 <use images/terne_dh_convenzione.pdf>
 Package luatex.def Info: images/terne_dh_convenzione.pdf  used on input line 24
@@ -1205,7 +1205,7 @@ LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 5
 (/usr/local/texlive/2026/texmf-dist/tex/latex/lm/t1lmtt.fd
 File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-<images/terne_dh_adottata.pdf, id=169, 517.16412pt x 573.98993pt>
+<images/terne_dh_adottata.pdf, id=224, 517.16412pt x 573.98993pt>
 File: images/terne_dh_adottata.pdf Graphic file (type pdf)
 <use images/terne_dh_adottata.pdf>
 Package luatex.def Info: images/terne_dh_adottata.pdf  used on input line 65.
@@ -1221,15 +1221,90 @@ LaTeX Font Info:    Trying to load font information for TS1+lmtt on input line
 File: ts1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 ) [5]) [6]
 Capitolo 2.
-(./capitolo2.tex) [7
+(./capitolo2.tex [7
+
+] [8] [9] [10]
+<images/hw2_traiettoria_3d.png, id=349, 720.291pt x 427.8384pt>
+File: images/hw2_traiettoria_3d.png Graphic file (type png)
+<use images/hw2_traiettoria_3d.png>
+Package luatex.def Info: images/hw2_traiettoria_3d.png  used on input line 110.
+
+(luatex.def)             Requested size: 384.1096pt x 228.15031pt.
+ [11<./images/hw2_traiettoria_3d.png>]
+[12] [13]
+<images/hw2_op_posa_nullo.png, id=385, 585.387pt x 387.849pt>
+File: images/hw2_op_posa_nullo.png Graphic file (type png)
+<use images/hw2_op_posa_nullo.png>
+Package luatex.def Info: images/hw2_op_posa_nullo.png  used on input line 197.
+(luatex.def)             Requested size: 320.0935pt x 212.08072pt.
+<images/hw2_op_vel_acc_nullo.png, id=386, 701.019pt x 447.5922pt>
+File: images/hw2_op_vel_acc_nullo.png Graphic file (type png)
+<use images/hw2_op_vel_acc_nullo.png>
+Package luatex.def Info: images/hw2_op_vel_acc_nullo.png  used on input line 20
+4.
+(luatex.def)             Requested size: 367.04082pt x 234.35425pt.
+ [14<./images/hw2_op_posa_nullo.png>]
+<images/hw2_op_errori_nullo.png, id=396, 714.5094pt x 446.6286pt>
+File: images/hw2_op_errori_nullo.png Graphic file (type png)
+<use images/hw2_op_errori_nullo.png>
+Package luatex.def Info: images/hw2_op_errori_nullo.png  used on input line 216
+.
+(luatex.def)             Requested size: 358.50316pt x 224.09065pt.
+<images/hw2_op_errori_nonullo.png, id=397, 708.7278pt x 443.7378pt>
+File: images/hw2_op_errori_nonullo.png Graphic file (type png)
+<use images/hw2_op_errori_nonullo.png>
+Package luatex.def Info: images/hw2_op_errori_nonullo.png  used on input line 2
+23.
+(luatex.def)             Requested size: 358.50316pt x 224.4616pt.
+ [15<./images/hw2_op_vel_acc_nullo.png>] [16<./images/hw2_op_errori_nullo.png><.
+/images/hw2_op_errori_nonullo.png>]
+<images/hw2_giunti_nullo.png, id=415, 697.1646pt x 442.7742pt>
+File: images/hw2_giunti_nullo.png Graphic file (type png)
+<use images/hw2_giunti_nullo.png>
+Package luatex.def Info: images/hw2_giunti_nullo.png  used on input line 245.
+(luatex.def)             Requested size: 358.50316pt x 227.69006pt.
+<images/hw2_giunti_nonullo.png, id=416, 697.1646pt x 442.7742pt>
+File: images/hw2_giunti_nonullo.png Graphic file (type png)
+<use images/hw2_giunti_nonullo.png>
+Package luatex.def Info: images/hw2_giunti_nonullo.png  used on input line 252.
+
+(luatex.def)             Requested size: 358.50316pt x 227.69006pt.
+<images/hw2_limiti_nullo.png, id=417, 691.383pt x 434.1018pt>
+File: images/hw2_limiti_nullo.png Graphic file (type png)
+<use images/hw2_limiti_nullo.png>
+Package luatex.def Info: images/hw2_limiti_nullo.png  used on input line 264.
+(luatex.def)             Requested size: 358.50316pt x 225.09172pt.
+<images/hw2_limiti_nonullo.png, id=418, 696.201pt x 434.1018pt>
+File: images/hw2_limiti_nonullo.png Graphic file (type png)
+<use images/hw2_limiti_nonullo.png>
+Package luatex.def Info: images/hw2_limiti_nonullo.png  used on input line 271.
+
+(luatex.def)             Requested size: 358.50316pt x 223.53513pt.
+ [17] [18<./images/hw2_giunti_nullo.png><./images/hw2_giunti_nonullo.png>]
+[19<./images/hw2_limiti_nullo.png><./images/hw2_limiti_nonullo.png>]
+<images/hw2_singolarita_nullo.png, id=436, 704.8734pt x 444.2196pt>
+File: images/hw2_singolarita_nullo.png Graphic file (type png)
+<use images/hw2_singolarita_nullo.png>
+Package luatex.def Info: images/hw2_singolarita_nullo.png  used on input line 2
+92.
+(luatex.def)             Requested size: 358.50316pt x 225.93895pt.
+<images/hw2_singolarita_nonullo.png, id=437, 704.8734pt x 444.2196pt>
+File: images/hw2_singolarita_nonullo.png Graphic file (type png)
+<use images/hw2_singolarita_nonullo.png>
+Package luatex.def Info: images/hw2_singolarita_nonullo.png  used on input line
+ 299.
+(luatex.def)             Requested size: 358.50316pt x 225.93895pt.
+) [20
 
 ]
+[21<./images/hw2_singolarita_nullo.png><./images/hw2_singolarita_nonullo.png>]
 Capitolo 3.
-(./capitolo3.tex) [8
+(./capitolo3.tex) [22
 
-]
-Capitolo 4.
-(./capitolo4.tex) [9
+] (./main.bbl
+bibitemlist
+) [23
+
 
 ]
 \tf@toc=\write5
@@ -1248,20 +1323,20 @@ L3 programming layer <2020/03/25>
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 5F34BE5C08C7013BDBA7E6E598B2FEA3;1563.
+(rerunfilecheck)             Checksum: 46913FF44AAEA7CAD392F2289A409085;3911.
 )
 
 Here is how much of LuaTeX's memory you used:
- 22914 strings out of 476076
+ 23152 strings out of 476076
  125061,1144653 words of node,token memory allocated
- 1351 words of node memory still in use:
-   7 hlist, 2 vlist, 2 rule, 5 glue, 4 kern, 1 glyph, 23 attribute, 209 glue_spe
-c, 12 attribute_list, 3 write nodes
-   avail lists: 1:7,2:2793,3:157,4:938,5:990,6:47,7:7274,8:38,9:2360,10:36,11:45
-0
- 44796 multiletter control sequences out of 65536+600000
- 67 fonts using 4419639 bytes
- 99i,11n,101p,540b,1279s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 1408 words of node memory still in use:
+   7 hlist, 2 vlist, 2 rule, 5 glue, 4 kern, 1 glyph, 43 attribute, 209 glue_spe
+c, 22 attribute_list, 2 write nodes
+   avail lists: 1:7,2:2763,3:195,4:1348,5:1296,6:61,7:7363,8:81,9:3179,10:36,11:
+520
+ 44955 multiletter control sequences out of 65536+600000
+ 86 fonts using 5741487 bytes
+ 99i,14n,101p,914b,1279s stack positions out of 10000i,1000n,20000p,200000b,200000s
 {/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc}{/usr/local/tex
 live/2026/texmf-dist/fonts/enc/dvips/lm/lm-ts1.enc}</usr/local/texlive/2026/texm
 f-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2026/texmf-
@@ -1271,22 +1346,28 @@ fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/local/texlive/2026/texmf-dist/fon
 ts/type1/public/amsfonts/cm/cmmi9.pfb></usr/local/texlive/2026/texmf-dist/fonts/
 type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2026/texmf-dist/fonts/typ
 e1/public/amsfonts/cm/cmr6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/p
-ublic/amsfonts/cm/cmr8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/publi
-c/amsfonts/cm/cmr9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/am
-sfonts/cm/cmsy10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsf
-onts/cm/cmsy8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfont
-s/cm/cmsy9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbx10.
-pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbx12.pfb></usr/l
-ocal/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr10.pfb></usr/local/texlive
-/2026/texmf-dist/fonts/type1/public/lm/lmr12.pfb></usr/local/texlive/2026/texmf-
-dist/fonts/type1/public/lm/lmr17.pfb></usr/local/texlive/2026/texmf-dist/fonts/t
-ype1/public/lm/lmr8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/l
-m/lmr9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmtt10.pfb>
+ublic/amsfonts/cm/cmr7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/publi
+c/amsfonts/cm/cmr8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/am
+sfonts/cm/cmr9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfon
+ts/cm/cmsy10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts
+/cm/cmsy6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm
+/cmsy8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cm
+sy9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbx10.pfb></u
+sr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbx12.pfb></usr/local/te
+xlive/2026/texmf-dist/fonts/type1/public/lm/lmbx8.pfb></usr/local/texlive/2026/t
+exmf-dist/fonts/type1/public/lm/lmr10.pfb></usr/local/texlive/2026/texmf-dist/fo
+nts/type1/public/lm/lmr12.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/pu
+blic/lm/lmr17.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr6
+.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr8.pfb></usr/lo
+cal/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr9.pfb></usr/local/texlive/2
+026/texmf-dist/fonts/type1/public/lm/lmri10.pfb></usr/local/texlive/2026/texmf-d
+ist/fonts/type1/public/lm/lmtt10.pfb></usr/local/texlive/2026/texmf-dist/fonts/t
+ype1/public/lm/lmtt9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/
+amsfonts/symbols/msbm10.pfb>
+Output written on main.pdf (28 pages, 1972377 bytes).
 
-Output written on main.pdf (13 pages, 398829 bytes).
-
-PDF statistics: 350 PDF objects out of 1000 (max. 8388607)
- 223 compressed objects within 3 object streams
- 34 named destinations out of 1000 (max. 1048576)
- 89 words of extra memory for PDF output out of 10000 (max. 100000000)
+PDF statistics: 552 PDF objects out of 1000 (max. 8388607)
+ 391 compressed objects within 4 object streams
+ 80 named destinations out of 1000 (max. 1048576)
+ 145 words of extra memory for PDF output out of 10000 (max. 100000000)
 

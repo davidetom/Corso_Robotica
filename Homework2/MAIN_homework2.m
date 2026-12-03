@@ -124,58 +124,58 @@ function plot_results(xd, dxd, ddxd, q, dq, ddq, qMinDH, qMaxDH, dT)
     plot(t, dx(:, 1:3), 'LineWidth', 1.2); hold on;
     plot(t, dxd_t(:, 1:3), '--', 'LineWidth', 1.0);
     grid on; ylabel('dx [m/s]'); title('Velocita lineare');
-    legend('dx', 'dy', 'dz', 'dx_d', 'dy_d', 'dz_d', 'Location', 'best');
+    legend('dx', 'dy', 'dz', 'dx_d', 'dy_d', 'dz_d', 'Location', 'eastoutside');
 
     subplot(2, 2, 2);
     plot(t, dx(:, 4:6), 'LineWidth', 1.2); hold on;
     plot(t, dxd_t(:, 4:6), '--', 'LineWidth', 1.0);
     grid on; ylabel('d\phi [rad/s]'); title('Velocita angoli ZYZ');
-    legend('d\gamma', 'd\theta', 'd\psi', 'd\gamma_d', 'd\theta_d', 'd\psi_d', 'Location', 'best');
+    legend('d\gamma', 'd\theta', 'd\psi', 'd\gamma_d', 'd\theta_d', 'd\psi_d', 'Location', 'eastoutside');
 
     subplot(2, 2, 3);
     plot(t, ddx(:, 1:3), 'LineWidth', 1.2); hold on;
     plot(t, ddxd_t(:, 1:3), '--', 'LineWidth', 1.0);
     grid on; xlabel('Tempo [s]'); ylabel('ddx [m/s^2]'); title('Accelerazione lineare');
-    legend('ddx', 'ddy', 'ddz', 'ddx_d', 'ddy_d', 'ddz_d', 'Location', 'best');
+    legend('ddx', 'ddy', 'ddz', 'ddx_d', 'ddy_d', 'ddz_d', 'Location', 'eastoutside');
 
     subplot(2, 2, 4);
     plot(t, ddx(:, 4:6), 'LineWidth', 1.2); hold on;
     plot(t, ddxd_t(:, 4:6), '--', 'LineWidth', 1.0);
     grid on; xlabel('Tempo [s]'); ylabel('dd\phi [rad/s^2]'); title('Accelerazione angoli ZYZ');
-    legend('dd\gamma', 'dd\theta', 'dd\psi', 'dd\gamma_d', 'dd\theta_d', 'dd\psi_d', 'Location', 'best');
+    legend('dd\gamma', 'dd\theta', 'dd\psi', 'dd\gamma_d', 'dd\theta_d', 'dd\psi_d', 'Location', 'eastoutside');
 
     % --- Figura 3: Errori in spazio operativo su posa, velocita' e accelerazione ---
     figure('Name', 'Spazio Operativo - Errori su Posa, Velocita e Accelerazione');
 
     subplot(3, 2, 1);
-    plot(t, e_pos * 1e3, 'LineWidth', 1.1);
-    grid on; ylabel('e_p [mm]'); title('Errore di posizione (p_d - p)');
-    legend('e_x', 'e_y', 'e_z', 'Location', 'best');
+    plot(t, e_pos, 'LineWidth', 1.1);
+    grid on; ylabel('e_p [m]'); title('Errore di posizione (p_d - p)');
+    legend('e_x', 'e_y', 'e_z', 'Location', 'eastoutside');
 
     subplot(3, 2, 2);
-    plot(t, e_ori * 1e3, 'LineWidth', 1.1);
-    grid on; ylabel('e_\phi [mrad]'); title('Errore di orientamento (\phi_d - \phi)');
-    legend('e_\gamma', 'e_\theta', 'e_\psi', 'Location', 'best');
+    plot(t, e_ori, 'LineWidth', 1.1);
+    grid on; ylabel('e_\phi [rad]'); title('Errore di orientamento (\phi_d - \phi)');
+    legend('e_\gamma', 'e_\theta', 'e_\psi', 'Location', 'eastoutside');
 
     subplot(3, 2, 3);
-    plot(t, de_pos * 1e3, 'LineWidth', 1.1);
-    grid on; ylabel('de_p [mm/s]'); title('Errore di velocita lineare (dp_d - dp)');
-    legend('de_x', 'de_y', 'de_z', 'Location', 'best');
+    plot(t, de_pos, 'LineWidth', 1.1);
+    grid on; ylabel('de_p [m/s]'); title('Errore di velocita lineare (dp_d - dp)');
+    legend('de_x', 'de_y', 'de_z', 'Location', 'eastoutside');
 
     subplot(3, 2, 4);
-    plot(t, de_ori * 1e3, 'LineWidth', 1.1);
-    grid on; ylabel('de_\phi [mrad/s]'); title('Errore di velocita angoli ZYZ (d\phi_d - d\phi)');
-    legend('de_\gamma', 'de_\theta', 'de_\psi', 'Location', 'best');
+    plot(t, de_ori, 'LineWidth', 1.1);
+    grid on; ylabel('de_\phi [rad/s]'); title('Errore di velocita angoli ZYZ (d\phi_d - d\phi)');
+    legend('de_\gamma', 'de_\theta', 'de_\psi', 'Location', 'eastoutside');
 
     subplot(3, 2, 5);
     plot(t, dde_pos, 'LineWidth', 1.1);
     grid on; xlabel('Tempo [s]'); ylabel('dde_p [m/s^2]'); title('Errore di accelerazione lineare (ddp_d - ddp)');
-    legend('dde_x', 'dde_y', 'dde_z', 'Location', 'best');
+    legend('dde_x', 'dde_y', 'dde_z', 'Location', 'eastoutside');
 
     subplot(3, 2, 6);
     plot(t, dde_ori, 'LineWidth', 1.1);
     grid on; xlabel('Tempo [s]'); ylabel('dde_\phi [rad/s^2]'); title('Errore di accelerazione angoli ZYZ (dd\phi_d - dd\phi)');
-    legend('dde_\gamma', 'dde_\theta', 'dde_\psi', 'Location', 'best');
+    legend('dde_\gamma', 'dde_\theta', 'dde_\psi', 'Location', 'eastoutside');
 
     % --- Figura 4: Posizioni, velocita' e accelerazioni ai giunti ---
     figure('Name', 'Spazio dei Giunti - q, dq, ddq');

@@ -5,5 +5,11 @@
 \contentsline {figure}{\numberline {1.1}{\ignorespaces Terne DH adottate nella posa di riferimento}}{2}{figure.caption.5}%
 \contentsline {figure}{\numberline {1.2}{\ignorespaces Terne DH implicite nei dati del testo}}{4}{figure.caption.7}%
 \addvspace {10pt}
-\addvspace {10pt}
+\contentsline {figure}{\numberline {2.1}{\ignorespaces Traiettoria 3D dell'end-effector nello spazio operativo}}{11}{figure.caption.13}%
+\contentsline {figure}{\numberline {2.2}{\ignorespaces Posizione, orientamento ed errori nello spazio operativo}}{14}{figure.caption.15}%
+\contentsline {figure}{\numberline {2.3}{\ignorespaces Velocit\`a e accelerazioni nello spazio operativo}}{15}{figure.caption.16}%
+\contentsline {figure}{\numberline {2.4}{\ignorespaces Confronto degli errori nello spazio operativo}}{16}{figure.caption.17}%
+\contentsline {figure}{\numberline {2.5}{\ignorespaces Confronto di posizioni, velocit\`a e accelerazioni ai giunti}}{18}{figure.caption.18}%
+\contentsline {figure}{\numberline {2.6}{\ignorespaces Verifica del rispetto dei limiti di giunto}}{19}{figure.caption.19}%
+\contentsline {figure}{\numberline {2.7}{\ignorespaces Analisi di manipolabilit\`a e singolarit\`a dello Jacobiano analitico}}{21}{figure.caption.20}%
 \addvspace {10pt}

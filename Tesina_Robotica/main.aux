@@ -14,7 +14,7 @@
 \@writefile{toc}{\contentsline {chapter}{Introduzione}{ii}{chapter*.2}\protected@file@percent }
 \@writefile{loa}{\addvspace {10\p@ }}
 \@writefile{toc}{\contentsline {chapter}{Indice}{iii}{chapter*.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {chapter}{Elenco delle figure}{iv}{chapter*.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{Elenco delle figure}{v}{chapter*.4}\protected@file@percent }
 \@writefile{lof}{\addvspace {10pt}}
 \@writefile{lot}{\addvspace {10pt}}
 \@writefile{toc}{\contentsline {chapter}{\chapternumberline {1}Homework 1 - Direct Kinematics}{1}{chapter.1}\protected@file@percent }
@@ -43,19 +43,72 @@
 \newlabel{tab:hw1-validazione}{{1.4}{6}{Configurazioni di test, posizione dell'end-effector in CoppeliaSim ed errore del modello}{table.caption.10}{}}
 \@writefile{lof}{\addvspace {10pt}}
 \@writefile{lot}{\addvspace {10pt}}
-\@writefile{toc}{\contentsline {chapter}{\chapternumberline {2}Homework 2 -}{7}{chapter.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{\chapternumberline {2}Homework 2 - Inverse Kinematics and Trajectory Planning}{7}{chapter.2}\protected@file@percent }
 \@writefile{loa}{\addvspace {10\p@ }}
-\newlabel{cap:capitolo2}{{2}{7}{Homework 2 -}{chapter.2}{}}
+\newlabel{cap:capitolo2}{{2}{7}{Homework 2 - Inverse Kinematics and Trajectory Planning}{chapter.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {2.1}Aggiornamento dei dati e calcolo degli Jacobiani}{7}{section.2.1}\protected@file@percent }
+\newlabel{sec:hw2-dati}{{2.1}{7}{Aggiornamento dei dati e calcolo degli Jacobiani}{section.2.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2.1}{\ignorespaces Limiti articolari adottati nell'Homework~2.}}{8}{table.caption.11}\protected@file@percent }
+\newlabel{tab:hw2-limiti}{{2.1}{8}{Limiti articolari adottati nell'Homework~2}{table.caption.11}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {2.2}Pianificazione della traiettoria nello spazio operativo}{8}{section.2.2}\protected@file@percent }
+\newlabel{sec:hw2-traiettoria}{{2.2}{8}{Pianificazione della traiettoria nello spazio operativo}{section.2.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2.2}{\ignorespaces Suddivisione temporale dei dieci passi della traiettoria pianificata.}}{11}{table.caption.12}\protected@file@percent }
+\newlabel{tab:hw2-fasi}{{2.2}{11}{Suddivisione temporale dei dieci passi della traiettoria pianificata}{table.caption.12}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2.1}{\ignorespaces Traiettoria 3D dell'end-effector nello spazio operativo}}{11}{figure.caption.13}\protected@file@percent }
+\newlabel{fig:hw2-traj3d}{{2.1}{11}{Traiettoria 3D dell'end-effector nello spazio operativo}{figure.caption.13}{}}
+\citation{HSU1988}
+\citation{HSU1988}
+\@writefile{toc}{\contentsline {section}{\numberline {2.3}Inversione cinematica del secondo ordine}{12}{section.2.3}\protected@file@percent }
+\newlabel{sec:hw2-inversione}{{2.3}{12}{Inversione cinematica del secondo ordine}{section.2.3}{}}
+\newlabel{eq:hw2-ddq}{{2.1}{12}{Inversione cinematica del secondo ordine}{equation.2.1}{}}
+\newlabel{eq:hw2-phin}{{2.2}{12}{Inversione cinematica del secondo ordine}{equation.2.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {2.4}Risultati e confronto con e senza proiezione nel nullo}{13}{section.2.4}\protected@file@percent }
+\newlabel{sec:hw2-risultati}{{2.4}{13}{Risultati e confronto con e senza proiezione nel nullo}{section.2.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2.3}{\ignorespaces Confronto quantitativo tra inversione con e senza proiezione nello spazio nullo.}}{14}{table.caption.14}\protected@file@percent }
+\newlabel{tab:hw2-confronto}{{2.3}{14}{Confronto quantitativo tra inversione con e senza proiezione nello spazio nullo}{table.caption.14}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.4.1}Inseguimento nello spazio operativo}{14}{subsection.2.4.1}\protected@file@percent }
+\newlabel{subsec:hw2-op}{{2.4.1}{14}{Inseguimento nello spazio operativo}{subsection.2.4.1}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2.2}{\ignorespaces Posizione, orientamento ed errori nello spazio operativo}}{14}{figure.caption.15}\protected@file@percent }
+\newlabel{fig:hw2-op-posa}{{2.2}{14}{Posizione, orientamento ed errori nello spazio operativo}{figure.caption.15}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2.3}{\ignorespaces Velocit\`a e accelerazioni nello spazio operativo}}{15}{figure.caption.16}\protected@file@percent }
+\newlabel{fig:hw2-op-velacc}{{2.3}{15}{Velocit\`a e accelerazioni nello spazio operativo}{figure.caption.16}{}}
+\newlabel{fig:hw2-op-errori-a}{{2.4a}{16}{Con proiezione nello spazio nullo ($0\text {--}10$~s)}{figure.caption.17}{}}
+\newlabel{sub@fig:hw2-op-errori-a}{{a}{16}{Con proiezione nello spazio nullo ($0\text {--}10$~s)}{figure.caption.17}{}}
+\newlabel{fig:hw2-op-errori-b}{{2.4b}{16}{Senza proiezione nello spazio nullo ($0\text {--}15$~s)}{figure.caption.17}{}}
+\newlabel{sub@fig:hw2-op-errori-b}{{b}{16}{Senza proiezione nello spazio nullo ($0\text {--}15$~s)}{figure.caption.17}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2.4}{\ignorespaces Confronto degli errori nello spazio operativo}}{16}{figure.caption.17}\protected@file@percent }
+\newlabel{fig:hw2-op-errori}{{2.4}{16}{Confronto degli errori nello spazio operativo}{figure.caption.17}{}}
+\citation{HSU1988}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.4.2}Spazio dei giunti e rispetto dei limiti articolari}{17}{subsection.2.4.2}\protected@file@percent }
+\newlabel{subsec:hw2-giunti}{{2.4.2}{17}{Spazio dei giunti e rispetto dei limiti articolari}{subsection.2.4.2}{}}
+\newlabel{fig:hw2-giunti-a}{{2.5a}{18}{Con proiezione nello spazio nullo ($0\text {--}10$~s)}{figure.caption.18}{}}
+\newlabel{sub@fig:hw2-giunti-a}{{a}{18}{Con proiezione nello spazio nullo ($0\text {--}10$~s)}{figure.caption.18}{}}
+\newlabel{fig:hw2-giunti-b}{{2.5b}{18}{Senza proiezione nello spazio nullo ($0\text {--}15$~s)}{figure.caption.18}{}}
+\newlabel{sub@fig:hw2-giunti-b}{{b}{18}{Senza proiezione nello spazio nullo ($0\text {--}15$~s)}{figure.caption.18}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2.5}{\ignorespaces Confronto di posizioni, velocit\`a e accelerazioni ai giunti}}{18}{figure.caption.18}\protected@file@percent }
+\newlabel{fig:hw2-giunti}{{2.5}{18}{Confronto di posizioni, velocit\`a e accelerazioni ai giunti}{figure.caption.18}{}}
+\newlabel{fig:hw2-limiti-a}{{2.6a}{19}{Con proiezione nello spazio nullo ($7/7$ giunti nei limiti)}{figure.caption.19}{}}
+\newlabel{sub@fig:hw2-limiti-a}{{a}{19}{Con proiezione nello spazio nullo ($7/7$ giunti nei limiti)}{figure.caption.19}{}}
+\newlabel{fig:hw2-limiti-b}{{2.6b}{19}{Senza proiezione nel nullo (violati $q_2, q_3, q_5, q_6, q_7$)}{figure.caption.19}{}}
+\newlabel{sub@fig:hw2-limiti-b}{{b}{19}{Senza proiezione nel nullo (violati $q_2, q_3, q_5, q_6, q_7$)}{figure.caption.19}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2.6}{\ignorespaces Verifica del rispetto dei limiti di giunto}}{19}{figure.caption.19}\protected@file@percent }
+\newlabel{fig:hw2-limiti}{{2.6}{19}{Verifica del rispetto dei limiti di giunto}{figure.caption.19}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.4.3}Analisi di manipolabilit\`a e singolarit\`a}{20}{subsection.2.4.3}\protected@file@percent }
+\newlabel{subsec:hw2-singolarita}{{2.4.3}{20}{\texorpdfstring {Analisi di manipolabilit\`a e singolarit\`a}{Analisi di manipolabilita e singolarita}}{subsection.2.4.3}{}}
+\newlabel{fig:hw2-sing-a}{{2.7a}{21}{Con proiezione nello spazio nullo ($0\text {--}10$~s)}{figure.caption.20}{}}
+\newlabel{sub@fig:hw2-sing-a}{{a}{21}{Con proiezione nello spazio nullo ($0\text {--}10$~s)}{figure.caption.20}{}}
+\newlabel{fig:hw2-sing-b}{{2.7b}{21}{Senza proiezione nello spazio nullo ($0\text {--}15$~s)}{figure.caption.20}{}}
+\newlabel{sub@fig:hw2-sing-b}{{b}{21}{Senza proiezione nello spazio nullo ($0\text {--}15$~s)}{figure.caption.20}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2.7}{\ignorespaces Analisi di manipolabilit\`a e singolarit\`a dello Jacobiano analitico}}{21}{figure.caption.20}\protected@file@percent }
+\newlabel{fig:hw2-sing}{{2.7}{21}{Analisi di manipolabilit\`a e singolarit\`a dello Jacobiano analitico}{figure.caption.20}{}}
 \@writefile{lof}{\addvspace {10pt}}
 \@writefile{lot}{\addvspace {10pt}}
-\@writefile{toc}{\contentsline {chapter}{\chapternumberline {3}Homework 3 -}{8}{chapter.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{\chapternumberline {3}Homework 3 -}{22}{chapter.3}\protected@file@percent }
 \@writefile{loa}{\addvspace {10\p@ }}
-\newlabel{cap:capitolo3}{{3}{8}{Homework 3 -}{chapter.3}{}}
-\@writefile{lof}{\addvspace {10pt}}
-\@writefile{lot}{\addvspace {10pt}}
-\@writefile{toc}{\contentsline {chapter}{\chapternumberline {4}Homework 4 -}{9}{chapter.4}\protected@file@percent }
-\@writefile{loa}{\addvspace {10\p@ }}
-\newlabel{cap:capitolo4}{{4}{9}{Homework 4 -}{chapter.4}{}}
-\memsetcounter{lastsheet}{13}
-\memsetcounter{lastpage}{9}
-\gdef \@abspage@last{13}
+\newlabel{cap:capitolo3}{{3}{22}{Homework 3 -}{chapter.3}{}}
+\bibdata{bibliografia}
+\bibcite{HSU1988}{1}
+\@writefile{toc}{\contentsline {chapter}{Bibliografia}{23}{chapter*.22}\protected@file@percent }
+\memsetcounter{lastsheet}{28}
+\memsetcounter{lastpage}{23}
+\gdef \@abspage@last{28}

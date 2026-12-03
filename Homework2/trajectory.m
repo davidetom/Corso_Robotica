@@ -72,21 +72,24 @@ function [xd, dxd, ddxd] = trajectory()
 
     % 9° passo: pos testa pupazzo -> pos iniziale
     [xd9, dxd9, ddxd9] = xd_rettilinea(x_goal_head, x0, 2*tf, t_step);
-    
+
+    % 10° passo: 1s extra a fine movimento per i grafici
+    [xd10, dxd10, ddxd10] = xd_rettilinea(x0, x0, 12*tf, t_step);
+
 
     % XD COMPLESSIVA (scartando il primo campione per evitare x duplicate)
     xd = [xd1, xd2(:, 2:end), xd3(:, 2:end), xd4(:, 2:end), xd5(:, 2:end), ...
-          xd6(:, 2:end), xd7(:, 2:end), xd8(:, 2:end), xd9(:, 2:end)];
+          xd6(:, 2:end), xd7(:, 2:end), xd8(:, 2:end), xd9(:, 2:end), xd10(:, 2:end)];
 
     % DXD COMPLESSIVA
     dxd = [dxd1, dxd2(:, 2:end), dxd3(:, 2:end), dxd4(:, 2:end), dxd5(:, 2:end), ...
-           dxd6(:, 2:end), dxd7(:, 2:end), dxd8(:, 2:end), dxd9(:, 2:end)];
+           dxd6(:, 2:end), dxd7(:, 2:end), dxd8(:, 2:end), dxd9(:, 2:end), dxd10(:, 2:end)];
 
     % DDXD COMPLESSIVA
     ddxd = [ddxd1, ddxd2(:, 2:end), ddxd3(:, 2:end), ddxd4(:, 2:end), ddxd5(:, 2:end), ...
-            ddxd6(:, 2:end), ddxd7(:, 2:end), ddxd8(:, 2:end), ddxd9(:, 2:end)];
+            ddxd6(:, 2:end), ddxd7(:, 2:end), ddxd8(:, 2:end), ddxd9(:, 2:end), ddxd10(:, 2:end)];
 
-    % Rende continui gli angoli di Eulero lungo il tempo evitando salti di 2*pi
+    % Rende continui gli angoli di Eulero evitando salti di 2pi
     xd(4:6, :) = unwrap(xd(4:6, :), [], 2);
 
 end
