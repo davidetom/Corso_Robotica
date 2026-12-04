@@ -63,7 +63,7 @@ Sia per i segmenti rettilinei (\texttt{xd\_rettilinea.m}) sia per gli archi (\te
 che assicura continuit\`a di posa, velocit\`a e accelerazione ($\dot{\sigma}(0)=\dot{\sigma}(1)=0$, $\ddot{\sigma}(0)=\ddot{\sigma}(1)=0$) in ogni punto di raccordo. In ciascun segmento la variazione angolare $\Delta\phi$ \`e normalizzata in $[-\pi,\ \pi]^3$ tramite \texttt{atan2}, applicando infine \texttt{unwrap} sull'intera sequenza temporale per eliminare salti di $2\pi$.
 
 \noindent
-L'intero compito ha durata complessiva di $10.0$~s ($10\,001$ campioni, ponendo $t_f = 0.5$~s) ed \`e articolato nei dieci passi riassunti in Tabella~\ref{tab:hw2-fasi}, le cui scelte progettuali principali sono le seguenti:
+L'intero compito ha durata complessiva di $10.0$~s ($10\,001$ campioni, ponendo $t_f = 0.5$~s), poi estesa a $15.0$~s per i grafici, ed \`e articolato nei dieci passi riassunti in Tabella~\ref{tab:hw2-fasi}, le cui scelte progettuali principali sono le seguenti:
 
 \begin{itemize}
     \item \textbf{Posa di pre-saluto e archi di saluto (passi 1--6):} la posa di pre-saluto \`e definita nello spazio dei giunti da $q_{\text{pre}} = [-\pi/3, -1.42, -\pi/2, \pi/20, 0, -\pi/2, 0]^T$~rad, da cui si ricava $x_{\text{pre}}$ per cinematica diretta. I quattro archi del saluto (passi 2--6) sono costruiti nel piano dell'avambraccio ponendo il centro di rotazione nell'origine del gomito $O_3$ calcolata in $q_{\text{pre}}$ e facendo variare $q_3$ tra $-2\pi/3$~rad (finecorsa destro) e $-\pi/3$~rad (finecorsa sinistro).
@@ -207,14 +207,14 @@ Le Figure~\ref{fig:hw2-op-posa} e~\ref{fig:hw2-op-velacc} riportano l'andamento 
 \end{figure}
 
 \noindent
-Il confronto dettagliato degli errori su posa, velocit\`a e accelerazione nei due casi \`e mostrato in Figura~\ref{fig:hw2-op-errori}. Con proiezione nel nullo (Figura~\ref{fig:hw2-op-errori-a}) l'errore massimo resta inferiore a $1.75 \times 10^{-3}$~m in posizione e a $2.87 \times 10^{-3}$~rad in orientamento: tale residuo \`e probabilmente dovuto unicamente alla discretizzazione di Eulero con passo $T = 1$~ms e raggiunge il massimo intorno a $t \approx 7.3$~s venendo subito riassorbito dall'azione PD. Senza proiezione nel nullo (Figura~\ref{fig:hw2-op-errori-b}), le velocit\`a articolari molto pi\`u elevate amplificano l'errore di discretizzazione facendo salire di quasi un ordine di grandezza l'errore angolare ($\sim 2.5 \times 10^{-2}$~rad) e lasciando oscillazioni residue anche per $t > 9$~s.
+Il confronto dettagliato degli errori su posa, velocit\`a e accelerazione nei due casi \`e mostrato in Figura~\ref{fig:hw2-op-errori}. Con proiezione nel nullo (Figura~\ref{fig:hw2-op-errori-a}) l'errore massimo resta inferiore a $1.75 \times 10^{-3}$~m in posizione e a $2.87 \times 10^{-3}$~rad in orientamento: tale residuo \`e dovuto principalmente alla discretizzazione di Eulero con passo $T = 1$~ms e raggiunge il massimo intorno a $t \approx 7.3$~s venendo subito riassorbito dall'azione PD. Senza proiezione nel nullo (Figura~\ref{fig:hw2-op-errori-b}), le velocit\`a articolari molto pi\`u elevate amplificano l'errore di discretizzazione facendo salire di quasi un ordine di grandezza l'errore angolare ($\sim 2.5 \times 10^{-2}$~rad) e lasciando oscillazioni residue anche per $t > 9$~s.
 
 \begin{figure}[p]
 \centering
 \begin{subfigure}[b]{0.84\textwidth}
     \centering
     \includegraphics[width=\textwidth]{images/hw2_op_errori_nullo.png}
-    \caption{Con proiezione nello spazio nullo ($0\text{--}10$~s).}
+    \caption{Con proiezione nello spazio nullo ($0\text{--}15$~s).}
     \label{fig:hw2-op-errori-a}
 \end{subfigure}
 \vspace{2mm}
@@ -280,10 +280,10 @@ La differenza strutturale tra i due schemi emerge nello spazio dei giunti (Figur
 \subsection{\texorpdfstring{Analisi di manipolabilit\`a e singolarit\`a}{Analisi di manipolabilita e singolarita}}
 \label{subsec:hw2-singolarita}
 
-La Figura~\ref{fig:hw2-sing} riporta l'evoluzione di $\det(J_A J_A^T)$, dell'indice di manipolabilit\`a $w(q) = \sqrt{\det(J_A J_A^T)}$ e del valore singolare minimo $\sigma_{\min}(J_A)$. Con proiezione nel nullo (Figura~\ref{fig:hw2-sing-a}) tutte le grandezze si mantengono strettamente positive lungo l'intera traiettoria ($w(q) \ge 0.0178$, $\sigma_{\min}(J_A) \ge 0.0709$), confermando l'assenza sia di singolarit\`a cinematiche sia di singolarit\`a di rappresentazione ZYZ ($\theta$ sempre distante da $0$ e $\pi$).
+La Figura~\ref{fig:hw2-sing} riporta l'evoluzione di $\det(J_A J_A^T)$, dell'indice di manipolabilit\`a $w(q) = \sqrt{\det(J_A J_A^T)}$ e di $\sigma_{\min}(J_A)$. Con proiezione nel nullo (Figura~\ref{fig:hw2-sing-a}) tutte le grandezze restano strettamente positive e limitate ($w(q) \ge 0.0178$, $\sigma_{\min}(J_A) \ge 0.0709$), confermando l'assenza sia di singolarit\`a cinematiche ($\det(J J^T) > 0$) sia di rappresentazione ZYZ ($\theta \notin \{0, \pi\}$).
 
 \noindent
-Il minimo locale osservabile intorno a $t \approx 7.23$~s (passo~8) ha una chiara interpretazione geometrica: per scavalcare dall'alto il pupazzo di neve, il braccio si solleva portando temporaneamente il giunto~2 fino a $q_2 \approx -0.51$~rad, avvicinandosi parzialmente alla direzione della singolarit\`a di spalla ($q_2 = 0$). La combinazione tra la scelta del centro dell'arco $c_{\text{head}}$ e il termine repulsivo $f_{\text{sing}}(q)$ mantiene comunque un margine superiore rispetto al caso senza proiezione (Figura~\ref{fig:hw2-sing-b}, dove $w(q)$ scende a $0.0130$, $\sigma_{\min}(J_A)$ a $0.0558$ e gli indici continuano a oscillare indefinitamente dopo $t = 9$~s per effetto del moto interno non smorzato).
+Il minimo locale intorno a $t \approx 7.23$~s (passo~8) ha una chiara origine geometrica: per scavalcare dall'alto il pupazzo di neve, il braccio si solleva portando il giunto~2 fino a $q_2 \approx -0.51$~rad, avvicinandosi parzialmente alla direzione della singolarit\`a di spalla ($q_2 = 0$). La scelta del centro $c_{\text{head}}$ e il termine repulsivo $f_{\text{sing}}(q)$ mantengono comunque un margine superiore rispetto al caso senza proiezione (Figura~\ref{fig:hw2-sing-b}, dove $w(q)$ scende a $0.0130$, $\sigma_{\min}(J_A)$ a $0.0558$ e gli indici oscillano indefinitamente dopo $t = 9$~s per il moto interno non smorzato).
 
 \begin{figure}[p]
 \centering

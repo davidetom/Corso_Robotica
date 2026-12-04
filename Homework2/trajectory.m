@@ -74,7 +74,7 @@ function [xd, dxd, ddxd] = trajectory()
     [xd9, dxd9, ddxd9] = xd_rettilinea(x_goal_head, x0, 2*tf, t_step);
 
     % 10° passo: 1s extra a fine movimento per i grafici
-    [xd10, dxd10, ddxd10] = xd_rettilinea(x0, x0, 12*tf, t_step);
+    [xd10, dxd10, ddxd10] = xd_rettilinea(x0, x0, 2*tf, t_step);
 
 
     % XD COMPLESSIVA (scartando il primo campione per evitare x duplicate)

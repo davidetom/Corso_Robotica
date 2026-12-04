@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex main"] 1796122483.3054 "main.aux" "main.bbl" "main" 1796122484.40405 0
+["bibtex main"] 1796421426.97325 "main.aux" "main.bbl" "main" 1796421428.03273 0
   "./bibliografia.bib" 1796122309.62154 2197 92b6cf1fdfebd3cf0d9a20e2f373d510 ""
   "/usr/local/texlive/2026/texmf-dist/bibtex/bst/base/ieeetr.bst" 1292289607 18361 1a00e58565e7f19bf2b3e1bfb82254ae ""
-  "main.aux" 1796122484.11083 11985 8b37246bf9ee3cd0378e8134b452921d "pdflatex"
+  "main.aux" 1796421427.74768 11697 183974097e1c967c9aac92d2162e549a "pdflatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1796122483.37902 "main.tex" "main.pdf" "main" 1796122484.40419 0
+["pdflatex"] 1796421427.04811 "main.tex" "main.pdf" "main" 1796421428.03285 0
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc" 1136849721 2971 def0b6c1f0b107b3b936def894055589 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc" 1136849721 2900 1537cc8184ad1792082cd229ecc269f4 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
@@ -206,16 +206,15 @@
   "/usr/local/texlive/2026/texmf.cnf" 1774209515 577 648cd9f92f9c0eac486f4c71c85cfbbe ""
   "TesiDiaUniroma3.cls" 1793051332.39542 4293 81c74fe7697ac9982ba5e527c2bd0ef4 ""
   "capitolo1.tex" 1793057638.64452 9561 f018acee85c37c2b8047508f43cdccba ""
-  "capitolo2.tex" 1796122467.84286 23174 619febcf986b93db063b0a548c5d4708 ""
+  "capitolo2.tex" 1796421416.59719 23029 8711aacea09e6be676888975bd0ff85d ""
   "capitolo3.tex" 1792850314 0 d41d8cd98f00b204e9800998ecf8427e ""
-  "capitolo4.tex" 1792850314 0 d41d8cd98f00b204e9800998ecf8427e ""
   "images/hw2_giunti_nonullo.png" 1796120193.39156 160263 48d24c21b02a6285446d40b4fd797328 ""
   "images/hw2_giunti_nullo.png" 1796120193.38443 153438 ecdf52daa53db81e0e3ddfeca53ee93b ""
   "images/hw2_limiti_nonullo.png" 1796120193.39326 67663 c758d16dee3bfdfd294c282d3324f8bd ""
   "images/hw2_limiti_nullo.png" 1796120193.38617 60696 e8b58023d6dbfd9d8351921ca8a338a0 ""
   "images/hw2_op_errori_nonullo.png" 1796120193.38968 177727 c63d6efd10806268b981b0e4bc3c4ea7 ""
-  "images/hw2_op_errori_nullo.png" 1796120193.38269 192373 3e73d42904dd10e18b698bf636b00034 ""
-  "images/hw2_op_posa_nullo.png" 1796120193.37907 154953 2e872fe07fb79530a4373bfccc06deeb ""
+  "images/hw2_op_errori_nullo.png" 1796321094.71671 182536 c29b13be37a2bf23b66b659631fde013 ""
+  "images/hw2_op_posa_nullo.png" 1796320078.59001 119645 78a6299b5e53ce1bc8505c54e6ac83a8 ""
   "images/hw2_op_vel_acc_nullo.png" 1796120193.38086 199076 f0c610fda5c29faa84e6b5ace07c4b68 ""
   "images/hw2_singolarita_nonullo.png" 1796120193.39478 82599 f29bb745a38458278c37a4eaae2b702d ""
   "images/hw2_singolarita_nullo.png" 1796120193.38789 81544 db0838e84985c4a1cdbbcadc03a45e48 ""
@@ -224,12 +223,12 @@
   "images/terne_dh_convenzione.pdf" 1792857780.80885 32363 411bcea9a79eec31fc4daffa279347d2 ""
   "images/uniroma3-logo.png" 1792850312 19934 480d91460fb73cecc45d466025bd4ebd ""
   "introduzione.tex" 1792850314 86 775be78fc7c7807f084d6b1c74ca1b0b ""
-  "main.aux" 1796122484.11083 11985 8b37246bf9ee3cd0378e8134b452921d "pdflatex"
-  "main.bbl" 1796122483.37657 265 27b6f68c3052c873682136b3b4aec580 "bibtex main"
-  "main.lof" 1796122484.11236 1340 4e947724f6edbfcb0f017e5ee22bd6cc "pdflatex"
-  "main.out" 1796122484.11217 4021 d89d9118688cd2a6859031bed504a6d7 "pdflatex"
-  "main.tex" 1796122308.74368 5213 ec4eed59270aa2fcf67183c8a4c5c40d ""
-  "main.toc" 1796122484.11235 1757 316810c36cbf7c250dfdb2ca950979fd "pdflatex"
+  "main.aux" 1796421427.74768 11697 183974097e1c967c9aac92d2162e549a "pdflatex"
+  "main.bbl" 1796421427.04566 265 27b6f68c3052c873682136b3b4aec580 "bibtex main"
+  "main.lof" 1796421427.74901 1322 ff8e7c840aaf8c2a8d05ac20ff858a0f "pdflatex"
+  "main.out" 1796421427.74883 3911 46913ff44aaea7cad392f2289a409085 "pdflatex"
+  "main.tex" 1796317675.59291 5214 d4e5b97de13b0ec297622d2f193e6564 ""
+  "main.toc" 1796421427.749 1681 da71975ae3e9a3552e420677b7862ee6 "pdflatex"
   (generated)
   "main.aux"
   "main.lof"
