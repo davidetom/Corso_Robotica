@@ -3,6 +3,9 @@ function [Q, dQ, TAU] = controller(controllore, q, qd, dqd, ddqd)
     dT = 0.001;
     N = size(qd, 1);
     
+    q0 = q;
+    b0 = diag(inertia_mat(q0));   % inerzie iniziali dei 7 giunti
+
     dq = zeros(7, 1);
     
     Q = zeros(N, 7);
@@ -22,7 +25,7 @@ function [Q, dQ, TAU] = controller(controllore, q, qd, dqd, ddqd)
         
         % controllore scelto
         if strcmpi(controllore, 'PD_CG')
-            tau = pd_gravity_comp(qd_i, dqd_i, q, dq);
+            tau = pd_gravity_comp(qd_i, dqd_i, q, dq, b0);
     
         elseif strcmpi(controllore, 'DI')
             tau = inverse_dynamics(qd_i, dqd_i, ddqd_i, q, dq);

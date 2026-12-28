@@ -1,11 +1,13 @@
-function [tau] = pd_gravity_comp(qd_i, dqd_i, q, dq)
+function [tau] = pd_gravity_comp(qd_i, dqd_i, q, dq, b0)
 
     % Controllore 1: PD + Compensazione della Gravità
     
     % Matrici dei coefficienti delle componenti delle azioni proporzionale e
     % derivativa
-    Kp = diag([30000, 8000, 8000, 5000, 200, 400, 150]);
-    Kd = diag([ 4000,  800,  800,  500,  20,  40,  15]);
+    wn = 100;                      % pulsazione naturale target [rad/s]
+    zeta = 1;                     % smorzamento critico (no sovraelongazione)
+    Kp = diag(wn^2 * b0);
+    Kd = diag(2 * zeta * wn * b0);
 
     % errore di configurazione ai giunti
     q_tilde = qd_i - q;

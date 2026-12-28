@@ -9,7 +9,14 @@ function plot_results_hw3(controllore, xd, qd, dqd, q, dq, tau, qMinDH, qMaxDH, 
 
     N = size(q, 1);
     t = (0:N-1)' * dT;
-    tag = upper(controllore);
+    tag_win = upper(controllore);
+    if strcmpi(controllore, 'PD_CG')
+        tag = 'PD + Gravità';
+    elseif strcmpi(controllore, 'DI')
+        tag = 'Dinamica Inversa';
+    else
+        tag = strrep(upper(controllore), '_', ' ');
+    end
     joint_labels = {'q_1', 'q_2', 'q_3', 'q_4', 'q_5', 'q_6', 'q_7'};
 
     % Errori nello spazio dei giunti
@@ -28,7 +35,7 @@ function plot_results_hw3(controllore, xd, qd, dqd, q, dq, tau, qMinDH, qMaxDH, 
     e_ori = atan2(sin(xd_t(:, 4:6) - x(:, 4:6)), cos(xd_t(:, 4:6) - x(:, 4:6)));
 
     % --- Figura 1: Inseguimento posizioni ai giunti e verifica limiti ---
-    figure('Name', sprintf('[%s] Spazio dei Giunti - Inseguimento e Limiti', tag));
+    figure('Name', sprintf('[%s] Spazio dei Giunti - Inseguimento e Limiti', tag_win));
     for j = 1:7
         subplot(4, 2, j);
         plot(t, q(:, j),  'b',   'LineWidth', 1.2); hold on;
@@ -48,7 +55,7 @@ function plot_results_hw3(controllore, xd, qd, dqd, q, dq, tau, qMinDH, qMaxDH, 
     sgtitle(sprintf('Inseguimento ai giunti e limiti — %s', tag));
 
     % --- Figura 2: Errori di posizione e velocita' nello spazio dei giunti ---
-    figure('Name', sprintf('[%s] Spazio dei Giunti - Errori di Inseguimento', tag));
+    figure('Name', sprintf('[%s] Spazio dei Giunti - Errori di Inseguimento', tag_win));
 
     subplot(3, 1, 1);
     plot(t, e_q, 'LineWidth', 1.1);
@@ -68,7 +75,7 @@ function plot_results_hw3(controllore, xd, qd, dqd, q, dq, tau, qMinDH, qMaxDH, 
     title('Norma euclidea dell''errore di posizione ai giunti');
 
     % --- Figura 3: Coppie di controllo (separate tra braccio 1-4 e polso 5-7) ---
-    figure('Name', sprintf('[%s] Coppie di Controllo ai Giunti', tag));
+    figure('Name', sprintf('[%s] Coppie di Controllo ai Giunti', tag_win));
 
     subplot(2, 1, 1);
     plot(t, tau(:, 1:4), 'LineWidth', 1.2);
@@ -83,7 +90,7 @@ function plot_results_hw3(controllore, xd, qd, dqd, q, dq, tau, qMinDH, qMaxDH, 
     legend('\tau_5', '\tau_6', '\tau_7', 'Location', 'bestoutside');
 
     % --- Figura 4: Spazio Operativo - Posizione, Orientamento ed Errori ---
-    figure('Name', sprintf('[%s] Spazio Operativo - Posa ed Errori', tag));
+    figure('Name', sprintf('[%s] Spazio Operativo - Posa ed Errori', tag_win));
 
     subplot(3, 1, 1);
     plot(t, x(:, 1:3), 'LineWidth', 1.2); hold on;
@@ -111,7 +118,7 @@ function plot_results_hw3(controllore, xd, qd, dqd, q, dq, tau, qMinDH, qMaxDH, 
     legend('e_x', 'e_y', 'e_z', 'e_\gamma', 'e_\theta', 'e_\psi', 'Location', 'bestoutside');
 
     % --- Figura 5: Traiettoria 3D dell'End-Effector ---
-    figure('Name', sprintf('[%s] Traiettoria 3D End-Effector', tag));
+    figure('Name', sprintf('[%s] Traiettoria 3D End-Effector', tag_win));
     plot3(xd_t(:, 1), xd_t(:, 2), xd_t(:, 3), '--', 'Color', [0.4 0.4 0.4], 'LineWidth', 1.2); hold on;
     plot3(x(1:1001, 1),    x(1:1001, 2),    x(1:1001, 3),    'Color', [0.00 0.45 0.74], 'LineWidth', 1.8);
     plot3(x(1001:5001, 1), x(1001:5001, 2), x(1001:5001, 3), 'Color', [0.47 0.67 0.19], 'LineWidth', 1.8);

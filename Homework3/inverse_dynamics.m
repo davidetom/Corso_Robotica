@@ -4,8 +4,10 @@ function [tau] = inverse_dynamics(qd_i, dqd_i, ddqd_i, q, dq)
 
     % Matrici dei coefficienti delle componenti delle azioni proporzionale e
     % derivativa
-    Kp = 100 * eye(7);
-    Kd = 20 * eye(7);
+    wn = 10;                      % pulsazione naturale target [rad/s]
+    zeta = 1;                     % smorzamento critico (no sovraelongazione)
+    Kp = wn^2 * eye(7);
+    Kd = 2 * zeta * wn * eye(7);
 
     % errore di configurazione ai giunti
     q_tilde = qd_i - q;

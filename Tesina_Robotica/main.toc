@@ -16,5 +16,13 @@
 \contentsline {subsection}{\numberline {2.4.1}Inseguimento nello spazio operativo}{14}{subsection.2.4.1}%
 \contentsline {subsection}{\numberline {2.4.2}Spazio dei giunti e rispetto dei limiti articolari}{17}{subsection.2.4.2}%
 \contentsline {subsection}{\numberline {2.4.3}Analisi di manipolabilit\`a e singolarit\`a}{20}{subsection.2.4.3}%
-\contentsline {chapter}{\chapternumberline {3}Homework 3 -}{22}{chapter.3}%
-\contentsline {chapter}{Bibliografia}{23}{chapter*.22}%
+\contentsline {chapter}{\chapternumberline {3}Homework 3 - Motion Control}{22}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Architettura di simulazione dinamica e implementazione}{22}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Scelte progettuali per i due controllori}{23}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}Controllo PD con compensazione della gravit\`a}{23}{subsection.3.2.1}%
+\contentsline {subsection}{\numberline {3.2.2}Controllo a dinamica inversa}{25}{subsection.3.2.2}%
+\contentsline {section}{\numberline {3.3}Analisi dei risultati e confronto tra i controllori}{25}{section.3.3}%
+\contentsline {subsection}{\numberline {3.3.1}Risultati del controllo PD + compensazione della gravit\`a}{26}{subsection.3.3.1}%
+\contentsline {subsection}{\numberline {3.3.2}Risultati del controllo a dinamica inversa}{31}{subsection.3.3.2}%
+\contentsline {subsection}{\numberline {3.3.3}Confronto diretto}{35}{subsection.3.3.3}%
+\contentsline {chapter}{Bibliografia}{39}{chapter*.36}%

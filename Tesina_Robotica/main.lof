@@ -13,3 +13,16 @@
 \contentsline {figure}{\numberline {2.6}{\ignorespaces Verifica del rispetto dei limiti di giunto}}{19}{figure.caption.19}%
 \contentsline {figure}{\numberline {2.7}{\ignorespaces Analisi di manipolabilit\`a e singolarit\`a dello Jacobiano analitico}}{21}{figure.caption.20}%
 \addvspace {10pt}
+\contentsline {figure}{\numberline {3.1}{\ignorespaces PD + Gravit\`a: inseguimento ai giunti e limiti}}{27}{figure.caption.22}%
+\contentsline {figure}{\numberline {3.2}{\ignorespaces PD + Gravit\`a: errori nello spazio dei giunti}}{28}{figure.caption.23}%
+\contentsline {figure}{\numberline {3.3}{\ignorespaces PD + Gravit\`a: coppie di controllo ai giunti}}{29}{figure.caption.24}%
+\contentsline {figure}{\numberline {3.4}{\ignorespaces PD + Gravit\`a: posa ed errori nello spazio operativo}}{30}{figure.caption.25}%
+\contentsline {figure}{\numberline {3.5}{\ignorespaces PD + Gravit\`a: traiettoria 3D dell'end-effector}}{30}{figure.caption.26}%
+\contentsline {figure}{\numberline {3.6}{\ignorespaces Dinamica Inversa: inseguimento ai giunti e limiti}}{31}{figure.caption.27}%
+\contentsline {figure}{\numberline {3.7}{\ignorespaces Dinamica Inversa: errori nello spazio dei giunti}}{32}{figure.caption.28}%
+\contentsline {figure}{\numberline {3.8}{\ignorespaces Dinamica Inversa: coppie di controllo ai giunti}}{33}{figure.caption.29}%
+\contentsline {figure}{\numberline {3.9}{\ignorespaces Dinamica Inversa: posa ed errori nello spazio operativo}}{34}{figure.caption.30}%
+\contentsline {figure}{\numberline {3.10}{\ignorespaces Dinamica Inversa: traiettoria 3D dell'end-effector}}{34}{figure.caption.31}%
+\contentsline {figure}{\numberline {3.11}{\ignorespaces Confronto norme degli errori: PD + Gravit\`a vs Dinamica Inversa}}{36}{figure.caption.32}%
+\contentsline {figure}{\numberline {3.12}{\ignorespaces Confronto errori ai singoli giunti}}{37}{figure.caption.33}%
+\contentsline {figure}{\numberline {3.13}{\ignorespaces Confronto coppie di controllo ai giunti}}{38}{figure.caption.34}%
