@@ -17,8 +17,8 @@ qMaxDH = [3.1416    1.5708    1.5708   1.6708    1.3963    -0.1745    1.5708]'; 
 [xd, dxd, ddxd] = trajectory();
 [qd, dqd, ddqd] = inverse_kin(qDH', xd, dxd, ddxd);
 
-controllore = 'PD_CG';
-% controllore = 'DI';
+% controllore = 'PD_CG';
+controllore = 'DI';
 
 [q, dq, tau] = controller(controllore, qDH', qd, dqd, ddqd);
 
@@ -51,7 +51,5 @@ end
 simulator.moveLeftArm(q(end, :));
 sim.step();
 
-%% Useful function for robot dynamics 
-% tau = zeros(7,1); 
-% dq = zeros(7,1); 
-% ddq = direct_dynamics([tau; qDH'; dq] ); 
+%% Plot dei risultati
+plot_results_hw3(controllore, xd, qd, dqd, q, dq, tau, qMinDH, qMaxDH, dT);
