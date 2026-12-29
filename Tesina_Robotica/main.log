@@ -1,12 +1,45 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.9.12)  28 DEC 2026 22:10
-entering extended mode
- restricted \write18 enabled.
- %&-line parsing enabled.
+This is LuaHBTeX, Version 1.24.0 (TeX Live 2026)  (format=lualatex 2026.9.12)  28 DEC 2026 23:19
+ restricted system commands enabled.
 **main.tex
 (./main.tex
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
-(./TesiDiaUniroma3.cls
+Lua module: luaotfload 2024-12-03 v3.29 Lua based OpenType font support
+Lua module: lualibs 2023-07-13 v2.76 ConTeXt Lua standard libraries.
+Lua module: lualibs-extended 2023-07-13 v2.76 ConTeXt Lua libraries -- extended 
+collection.
+luaotfload | conf : Root cache directory is "/Users/davide_tom/Library/texlive/2
+026/texmf-var/luatex-cache/generic/names".
+luaotfload | init : Loading fontloader "fontloader-2023-12-28.lua" from kpse-res
+olved path "/usr/local/texlive/2026/texmf-dist/tex/luatex/luaotfload/fontloader-
+2023-12-28.lua".
+Lua-only attribute luaotfload@noligature = 1
+luaotfload | init : Context OpenType loader version 3.134
+Inserting `luaotfload.node_processor' in `pre_linebreak_filter'.
+Inserting `luaotfload.node_processor' in `hpack_filter'.
+Inserting `luaotfload.glyph_stream' in `glyph_stream_provider'.
+Inserting `luaotfload.define_font' in `define_font'.
+Lua-only attribute luaotfload_color_attribute = 2
+luaotfload | conf : Root cache directory is "/Users/davide_tom/Library/texlive/2
+026/texmf-var/luatex-cache/generic/names".
+Inserting `luaotfload.harf.strip_prefix' in `find_opentype_file'.
+Inserting `luaotfload.harf.strip_prefix' in `find_truetype_file'.
+Removing  `luaotfload.glyph_stream' from `glyph_stream_provider'.
+Inserting `luaotfload.harf.glyphstream' in `glyph_stream_provider'.
+Inserting `luaotfload.harf.finalize_vlist' in `post_linebreak_filter'.
+Inserting `luaotfload.harf.finalize_hlist' in `hpack_filter'.
+Inserting `luaotfload.cleanup_files' in `wrapup_run'.
+Inserting `luaotfload.harf.finalize_unicode' in `finish_pdffile'.
+Inserting `luaotfload.glyphinfo' in `glyph_info'.
+Lua-only attribute luaotfload.letterspace_done = 3
+Inserting `luaotfload.aux.set_sscale_dimens' in `luaotfload.patch_font'.
+Inserting `luaotfload.aux.set_font_index' in `luaotfload.patch_font'.
+Inserting `luaotfload.aux.patch_cambria_domh' in `luaotfload.patch_font'.
+Inserting `luaotfload.aux.fixup_fontdata' in `luaotfload.patch_font_unsafe'.
+Inserting `luaotfload.aux.set_capheight' in `luaotfload.patch_font'.
+Inserting `luaotfload.aux.set_xheight' in `luaotfload.patch_font'.
+Inserting `luaotfload.rewrite_fontname' in `luaotfload.patch_font'.
+Inserting `tracingstacklevels' in `input_level_string'. (./TesiDiaUniroma3.cls
 Document Class: TesiDiaUniroma3 2008/02/13 v1.0 Tesi - DIA-Uniroma3
 (/usr/local/texlive/2026/texmf-dist/tex/latex/memoir/memoir.cls
 Document Class: memoir 2025/11/04 v3.8.4b configurable book, report, article do
@@ -15,10 +48,10 @@ cument class
 (/usr/local/texlive/2026/texmf-dist/tex/latex/l3kernel/expl3.sty
 Package: expl3 2026-01-19 L3 programming layer (loader) 
 
-(/usr/local/texlive/2026/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
-File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
-\l__color_backend_stack_int=\count275
-))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/l3backend/l3backend-luatex.def
+File: l3backend-luatex.def 2025-10-09 L3 backend support: PDF output (LuaTeX)
+\l__color_backend_stack_int=\count273
+Inserting `l3color' in `luaotfload.parse_color'.))
 Package: xpatch 2020/03/25 v0.3a Extending etoolbox patching commands
 
 (/usr/local/texlive/2026/texmf-dist/tex/latex/l3packages/xparse/xparse.sty
@@ -26,13 +59,13 @@ Package: xparse 2025-10-09 L3 Experimental document command parser
 )
 (/usr/local/texlive/2026/texmf-dist/tex/latex/etoolbox/etoolbox.sty
 Package: etoolbox 2025/10/02 v2.5m e-TeX tools for LaTeX (JAW)
-\etb@tempcnta=\count276
+\etb@tempcnta=\count274
 ))
 \onelineskip=\skip49
 \lxvchars=\skip50
 \xlvchars=\skip51
-\@memcnta=\count277
-\c@@memmarkcntra=\count278
+\@memcnta=\count275
+\c@@memmarkcntra=\count276
 
 (/usr/local/texlive/2026/texmf-dist/tex/generic/iftex/iftex.sty
 Package: iftex 2024/12/12 v1.0g TeX engine tests
@@ -42,7 +75,8 @@ Package: iftex 2024/12/12 v1.0g TeX engine tests
 
 (/usr/local/texlive/2026/texmf-dist/tex/latex/memoir/mem11.clo
 File: mem11.clo 2022/07/29 v0.5 memoir class 11pt size option
-)
+luaotfload | db : Font names database loaded from /Users/davide_tom/Library/texl
+ive/2026/texmf-var/luatex-cache/generic/names/luaotfload-names.luc.gz)
 \binding=\skip54
 \spinemargin=\skip55
 \foremargin=\skip56
@@ -53,20 +87,20 @@ File: mem11.clo 2022/07/29 v0.5 memoir class 11pt size option
 \mem@maxheadheight=\skip61
 \mem@maxfootheight=\skip62
 \headwidth=\skip63
-\c@storedpagenumber=\count279
-\memPD=\dimen148
+\c@storedpagenumber=\count277
+\memPD=\dimen147
 \m@mabparskip=\skip64
 \thanksmarkwidth=\skip65
 \thanksmarksep=\skip66
 \droptitle=\skip67
-\c@book=\count280
-\c@part=\count281
-\c@chapter=\count282
-\c@section=\count283
-\c@subsection=\count284
-\c@subsubsection=\count285
-\c@paragraph=\count286
-\c@subparagraph=\count287
+\c@book=\count278
+\c@part=\count279
+\c@chapter=\count280
+\c@section=\count281
+\c@subsection=\count282
+\c@subsubsection=\count283
+\c@paragraph=\count284
+\c@subparagraph=\count285
 \beforechapskip=\skip68
 \midchapskip=\skip69
 \afterchapskip=\skip70
@@ -88,10 +122,10 @@ File: mem11.clo 2022/07/29 v0.5 memoir class 11pt size option
 \beforesubparaskip=\skip86
 \aftersubparaskip=\skip87
 \pfbreakskip=\skip88
-\c@@ppsavesec=\count288
-\c@@ppsaveapp=\count289
-\ragrparindent=\dimen149
-\everylistparindent=\dimen150
+\c@@ppsavesec=\count286
+\c@@ppsaveapp=\count287
+\ragrparindent=\dimen148
+\everylistparindent=\dimen149
 \parsepi=\skip89
 \topsepi=\skip90
 \itemsepi=\skip91
@@ -107,35 +141,35 @@ File: mem11.clo 2022/07/29 v0.5 memoir class 11pt size option
 \@enLab=\toks17
 \abstitleskip=\skip101
 \absleftindent=\skip102
-\abs@leftindent=\dimen151
+\abs@leftindent=\dimen150
 \absrightindent=\skip103
 \absparindent=\skip104
 \absparsep=\skip105
-\c@vslineno=\count290
-\c@poemline=\count291
-\c@modulo@vs=\count292
-\c@memfvsline=\count293
+\c@vslineno=\count288
+\c@poemline=\count289
+\c@modulo@vs=\count290
+\c@memfvsline=\count291
 \vleftskip=\skip106
 \vrightskip=\skip107
 \stanzaskip=\skip108
 \versewidth=\skip109
 \vgap=\skip110
 \vindent=\skip111
-\vleftmargin=\dimen152
-\c@verse=\count294
-\c@chrsinstr=\count295
+\vleftmargin=\dimen151
+\c@verse=\count292
+\c@chrsinstr=\count293
 \beforepoemtitleskip=\skip112
 \afterpoemtitleskip=\skip113
-\c@poem=\count296
+\c@poem=\count294
 \beforePoemTitleskip=\skip114
 \midPoemTitleskip=\skip115
 \afterPoemTitleskip=\skip116
 
 (/usr/local/texlive/2026/texmf-dist/tex/latex/tools/array.sty
 Package: array 2025/09/25 v2.6n Tabular extension package (FMi)
-\col@sep=\dimen153
+\col@sep=\dimen152
 \ar@mcellbox=\box53
-\extrarowheight=\dimen154
+\extrarowheight=\dimen153
 \NC@list=\toks18
 \extratabsurround=\skip117
 \backup@length=\skip118
@@ -149,43 +183,43 @@ Package: delarray 2014/10/28 v1.01 array delimiter package (DPC)
 )
 (/usr/local/texlive/2026/texmf-dist/tex/latex/tools/tabularx.sty
 Package: tabularx 2023/12/11 v2.12a `tabularx' package (DPC)
-\TX@col@width=\dimen155
-\TX@old@table=\dimen156
-\TX@old@col=\dimen157
-\TX@target=\dimen158
-\TX@delta=\dimen159
-\TX@cols=\count297
+\TX@col@width=\dimen154
+\TX@old@table=\dimen155
+\TX@old@col=\dimen156
+\TX@target=\dimen157
+\TX@delta=\dimen158
+\TX@cols=\count295
 \TX@ftn=\toks19
 )
 (/usr/local/texlive/2026/texmf-dist/tex/latex/booktabs/booktabs.sty
 Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
-\heavyrulewidth=\dimen160
-\lightrulewidth=\dimen161
-\cmidrulewidth=\dimen162
-\belowrulesep=\dimen163
-\belowbottomsep=\dimen164
-\aboverulesep=\dimen165
-\abovetopsep=\dimen166
-\cmidrulesep=\dimen167
-\cmidrulekern=\dimen168
-\defaultaddspace=\dimen169
-\@cmidla=\count298
-\@cmidlb=\count299
-\@aboverulesep=\dimen170
-\@belowrulesep=\dimen171
-\@thisruleclass=\count300
-\@lastruleclass=\count301
-\@thisrulewidth=\dimen172
+\heavyrulewidth=\dimen159
+\lightrulewidth=\dimen160
+\cmidrulewidth=\dimen161
+\belowrulesep=\dimen162
+\belowbottomsep=\dimen163
+\aboverulesep=\dimen164
+\abovetopsep=\dimen165
+\cmidrulesep=\dimen166
+\cmidrulekern=\dimen167
+\defaultaddspace=\dimen168
+\@cmidla=\count296
+\@cmidlb=\count297
+\@aboverulesep=\dimen169
+\@belowrulesep=\dimen170
+\@thisruleclass=\count298
+\@lastruleclass=\count299
+\@thisrulewidth=\dimen171
 )
 \ctableftskip=\skip119
 \ctabrightskip=\skip120
-\abovecolumnspenalty=\count302
-\@linestogo=\count303
-\@cellstogo=\count304
-\@cellsincolumn=\count305
+\abovecolumnspenalty=\count300
+\@linestogo=\count301
+\@cellstogo=\count302
+\@cellsincolumn=\count303
 \crtok=\toks20
-\@mincolumnwidth=\dimen173
-\c@newflo@tctr=\count306
+\@mincolumnwidth=\dimen172
+\c@newflo@tctr=\count304
 \mem@margin@floatbox=\box55
 \@contcwidth=\skip121
 \@contindw=\skip122
@@ -196,17 +230,17 @@ Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
 \subfloatcaptopadj=\skip127
 \subfloatbottomskip=\skip128
 \subfloatlabelskip=\skip129
-\subfloatcapmargin=\dimen174
-\c@@contsubnum=\count307
+\subfloatcapmargin=\dimen173
+\c@@contsubnum=\count305
 \m@mscap@capbox=\box56
 \m@mscap@fbox=\box57
-\sidecapsep=\dimen175
-\sidecapwidth=\dimen176
-\m@m@tempdima=\dimen177
-\m@mscapraise=\dimen178
-\sidecapraise=\dimen179
-\m@mscapmainwidth=\dimen180
-\m@mscaplkern=\dimen181
+\sidecapsep=\dimen174
+\sidecapwidth=\dimen175
+\m@m@tempdima=\dimen176
+\m@mscapraise=\dimen177
+\sidecapraise=\dimen178
+\m@mscapmainwidth=\dimen179
+\m@mscaplkern=\dimen180
 \beforeepigraphskip=\skip130
 \afterepigraphskip=\skip131
 \epigraphwidth=\skip132
@@ -237,14 +271,14 @@ Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
 (/usr/local/texlive/2026/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty
 Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
 )))
-\c@section@level=\count308
+\c@section@level=\count306
 )
 \tocentryskip=\skip134
 \tocbaseline=\skip135
 \cftparskip=\skip136
 \cftbeforebookskip=\skip137
-\cftbookindent=\dimen182
-\cftbooknumwidth=\dimen183
+\cftbookindent=\dimen181
+\cftbooknumwidth=\dimen182
 \cftbeforepartskip=\skip138
 \cftpartindent=\skip139
 \cftpartnumwidth=\skip140
@@ -266,9 +300,9 @@ Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
 \cftbeforesubparagraphskip=\skip156
 \cftsubparagraphindent=\skip157
 \cftsubparagraphnumwidth=\skip158
-\prechapterprecisshift=\dimen184
-\c@maxsecnumdepth=\count309
-\bibindent=\dimen185
+\prechapterprecisshift=\dimen183
+\c@maxsecnumdepth=\count307
+\bibindent=\dimen184
 \bibitemsep=\skip159
 \indexcolsep=\skip160
 \indexrule=\skip161
@@ -276,8 +310,8 @@ Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
 \@indexbox=\insert252
 LaTeX Info: Redefining \raggedbottom on input line 8095.
 LaTeX Info: Redefining \flushbottom on input line 8099.
-\glossarycolsep=\dimen186
-\glossaryrule=\dimen187
+\glossarycolsep=\dimen185
+\glossaryrule=\dimen186
 \sideparvshift=\skip162
 \sideins=\insert251
 \sidebartopsep=\skip163
@@ -290,8 +324,8 @@ LaTeX Info: Redefining \flushbottom on input line 8099.
 \footinsdim=\skip170
 \footinsv@r=\insert250
 \@mpfootinsv@r=\insert249
-\m@m@k=\count310
-\m@m@h=\dimen188
+\m@m@k=\count308
+\m@m@h=\dimen187
 \m@mipn@skip=\skip171
 \sidefootins=\insert248
 \sidefootadjust=\skip172
@@ -300,12 +334,12 @@ LaTeX Info: Redefining \flushbottom on input line 8099.
 \sidefootvsep=\skip175
 \sidefootwidth=\skip176
 \m@mdownsf=\skip177
-\c@sidefootnote=\count311
+\c@sidefootnote=\count309
 \sidefootmarkwidth=\skip178
 \sidefootmarksep=\skip179
 \sidefootparindent=\skip180
-\c@pagenote=\count312
-\c@pagenoteshadow=\count313
+\c@pagenote=\count310
+\c@pagenoteshadow=\count311
 \mem@pn@lastkern=\skip181
 
 (/usr/local/texlive/2026/texmf-dist/tex/latex/tools/verbatim.sty
@@ -322,35 +356,35 @@ Package: shortvrb 2024/12/25 v3.0q Standard LaTeX documentation package V3 (FMi
 )
 )
 \bvboxsep=\skip183
-\c@memfbvline=\count314
-\c@bvlinectr=\count315
+\c@memfbvline=\count312
+\c@bvlinectr=\count313
 \bvnumlength=\skip184
-\fb@frw=\dimen189
-\fb@frh=\dimen190
-\FrameRule=\dimen191
-\FrameSep=\dimen192
-\c@cp@cntr=\count316
-\c@ism@mctr=\count317
-\c@xsm@mctr=\count318
-\c@csm@mctr=\count319
-\c@ksm@mctr=\count320
-\c@xksm@mctr=\count321
-\c@cksm@mctr=\count322
-\c@msm@mctr=\count323
-\c@xmsm@mctr=\count324
-\c@cmsm@mctr=\count325
-\c@bsm@mctr=\count326
-\c@workm@mctr=\count327
-\c@sheetsequence=\count328
-\c@lastsheet=\count329
-\c@lastpage=\count330
-\c@figure=\count331
-\c@lofdepth=\count332
+\fb@frw=\dimen188
+\fb@frh=\dimen189
+\FrameRule=\dimen190
+\FrameSep=\dimen191
+\c@cp@cntr=\count314
+\c@ism@mctr=\count315
+\c@xsm@mctr=\count316
+\c@csm@mctr=\count317
+\c@ksm@mctr=\count318
+\c@xksm@mctr=\count319
+\c@cksm@mctr=\count320
+\c@msm@mctr=\count321
+\c@xmsm@mctr=\count322
+\c@cmsm@mctr=\count323
+\c@bsm@mctr=\count324
+\c@workm@mctr=\count325
+\c@sheetsequence=\count326
+\c@lastsheet=\count327
+\c@lastpage=\count328
+\c@figure=\count329
+\c@lofdepth=\count330
 \cftbeforefigureskip=\skip185
 \cftfigureindent=\skip186
 \cftfigurenumwidth=\skip187
-\c@table=\count333
-\c@lotdepth=\count334
+\c@table=\count331
+\c@lotdepth=\count332
 \cftbeforetableskip=\skip188
 \cfttableindent=\skip189
 \cfttablenumwidth=\skip190
@@ -385,7 +419,104 @@ Package verse [2008/07/23] emulated by memoir.
 (/usr/local/texlive/2026/texmf-dist/tex/generic/babel/babel.sty
 Package: babel 2026/03/08 v26.4 The multilingual framework for LuaLaTeX, pdfLaT
 eX and XeLaTeX
-\babel@savecnt=\count335
+
+(/usr/local/texlive/2026/texmf-dist/tex/generic/babel/luababel.def
+\bbl@readstream=\read3
+\l@dumylang=\language2
+Package babel Info: Non-standard hyphenation setup on input line 118.
+\l@nohyphenation=\language3
+\l@german-x-2024-02-28=\language4
+\l@ngerman-x-2024-02-28=\language5
+\l@afrikaans=\language6
+\l@albanian=\language7
+\l@ancientgreek=\language8
+\l@ibycus=\language9
+\l@arabic=\language10
+\l@armenian=\language11
+\l@basque=\language12
+\l@belarusian=\language13
+\l@bulgarian=\language14
+\l@catalan=\language15
+\l@pinyin=\language16
+\l@churchslavonic=\language17
+\l@coptic=\language18
+\l@croatian=\language19
+\l@czech=\language20
+\l@danish=\language21
+\l@dutch=\language22
+\l@ukenglish=\language23
+\l@usenglishmax=\language24
+\l@esperanto=\language25
+\l@estonian=\language26
+\l@ethiopic=\language27
+\l@farsi=\language28
+\l@finnish=\language29
+\l@schoolfinnish=\language30
+\l@french=\language31
+\l@friulan=\language32
+\l@galician=\language33
+\l@georgian=\language34
+\l@german=\language35
+\l@ngerman=\language36
+\l@swissgerman=\language37
+\l@greek=\language38
+\l@monogreek=\language39
+\l@hebrew=\language40
+\l@hungarian=\language41
+\l@icelandic=\language42
+\l@assamese=\language43
+\l@bengali=\language44
+\l@gujarati=\language45
+\l@hindi=\language46
+\l@kannada=\language47
+\l@malayalam=\language48
+\l@marathi=\language49
+\l@oriya=\language50
+\l@pali=\language51
+\l@panjabi=\language52
+\l@tamil=\language53
+\l@telugu=\language54
+\l@indonesian=\language55
+\l@interlingua=\language56
+\l@irish=\language57
+\l@italian=\language58
+\l@kazakh=\language59
+\l@kurmanji=\language60
+\l@classiclatin=\language61
+\l@latin=\language62
+\l@liturgicallatin=\language63
+\l@latvian=\language64
+\l@lithuanian=\language65
+\l@macedonian=\language66
+\l@mongolian=\language67
+\l@mongolianlmc=\language68
+\l@bokmal=\language69
+\l@nynorsk=\language70
+\l@occitan=\language71
+\l@piedmontese=\language72
+\l@polish=\language73
+\l@portuguese=\language74
+\l@romanian=\language75
+\l@romansh=\language76
+\l@russian=\language77
+\l@sanskrit=\language78
+\l@serbian=\language79
+\l@serbianc=\language80
+\l@slovak=\language81
+\l@slovenian=\language82
+\l@spanish=\language83
+\l@swedish=\language84
+\l@thai=\language85
+\l@turkish=\language86
+\l@turkmen=\language87
+\l@ukrainian=\language88
+\l@uppersorbian=\language89
+\l@vietnamese=\language90
+\l@welsh=\language91
+\babelcatcodetablenum=\catcodetable14
+\bbl@pattcodes=\catcodetable15
+)
+\babel@savecnt=\count333
 LaTeX Encoding Info:    Redeclaring text command \ij (encoding OT1) on input li
 ne 2078.
 LaTeX Encoding Info:    Redeclaring text command \IJ (encoding OT1) on input li
@@ -400,23 +531,29 @@ LaTeX Encoding Info:    Ignoring declaration for text command \IJ (encoding ?)
 on input line 2086.
 LaTeX Encoding Info:    Ignoring declaration for text command \SS (encoding ?) 
 on input line 2111.
-\U@D=\dimen193
-\l@unhyphenated=\language91
+\U@D=\dimen192
+\l@unhyphenated=\language92
 
-(/usr/local/texlive/2026/texmf-dist/tex/generic/babel/txtbabel.def)
-\bbl@readstream=\read3
-\bbl@dirlevel=\count336
-
+(/usr/local/texlive/2026/texmf-dist/tex/generic/babel/luababel.def
+\bbl@attr@locale=\attribute4
+)
 (/usr/local/texlive/2026/texmf-dist/tex/generic/babel/locale/it/babel-italian.t
 ex)
 Package babel Info: Importing font and identification data for italian
 (babel)             from babel-it.ini. Reported on input line 4330.
  (/usr/local/texlive/2026/texmf-dist/tex/generic/babel-italian/italian.ldf
 Language: italian 2026/01/13 v.1.5.02 Italian support for the babel system
-\it@lettering=\count337
-\it@doublequoteactive=\count338
-\it@ISOcompliance=\count339
-)) (/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/graphicx.sty
+\it@lettering=\count334
+\it@doublequoteactive=\count335
+\it@ISOcompliance=\count336
+
+(/usr/local/texlive/2026/texmf-dist/tex/generic/hyph-utf8/loadhyph/loadhyph-it.
+tex UTF-8 Italian hyphenation patterns
+(/usr/local/texlive/2026/texmf-dist/tex/generic/hyph-utf8/patterns/tex/hyph-it.
+tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/hyph-utf8/patterns/quote/hyph-q
+uote-it.tex))))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/graphicx.sty
 Package: graphicx 2024/12/31 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
 
 (/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/graphics.sty
@@ -428,17 +565,22 @@ Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
 (/usr/local/texlive/2026/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
 File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
 )
-Package graphics Info: Driver file: pdftex.def on input line 106.
+Package graphics Info: Driver file: luatex.def on input line 106.
 
-(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics-def/pdftex.def
-File: pdftex.def 2025/09/29 v1.2d Graphics/color driver for pdftex
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics-def/luatex.def
+File: luatex.def 2025/09/29 v1.2f Graphics/color driver for luatex
 ))
-\Gin@req@height=\dimen194
-\Gin@req@width=\dimen195
+\Gin@req@height=\dimen193
+\Gin@req@width=\dimen194
 )
 (/usr/local/texlive/2026/texmf-dist/tex/latex/base/fontenc.sty
 Package: fontenc 2025/07/18 v2.1d Standard LaTeX package
-)
+LaTeX Font Info:    Trying to load font information for T1+lmr on input line 11
+6.
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/lm/t1lmr.fd
+File: t1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+))
 
 Class memoir Warning: The fancyhdr package is not recommended with memoir.
 (memoir)              We have our own well integrated interface to handle
@@ -468,8 +610,11 @@ Package: fancyhdr 2025/02/07 v5.2 Extensive control of page headers and footers
 Package: inputenc 2024/02/08 v1.3d Input encoding file
 \inpenc@prehook=\toks26
 \inpenc@posthook=\toks27
-)
-(/usr/local/texlive/2026/texmf-dist/tex/latex/caption/subcaption.sty
+
+
+Package inputenc Warning: inputenc package ignored with utf8 based engines.
+
+) (/usr/local/texlive/2026/texmf-dist/tex/latex/caption/subcaption.sty
 Package: subcaption 2023/07/28 v1.6b Sub-captions (AR)
 
 (/usr/local/texlive/2026/texmf-dist/tex/latex/caption/caption.sty
@@ -477,35 +622,35 @@ Package: caption 2023/08/05 v3.6o Customizing captions (AR)
 
 (/usr/local/texlive/2026/texmf-dist/tex/latex/caption/caption3.sty
 Package: caption3 2023/07/31 v2.4d caption3 kernel (AR)
-\caption@tempdima=\dimen196
-\captionmargin=\dimen197
-\caption@leftmargin=\dimen198
-\caption@rightmargin=\dimen199
-\caption@width=\dimen256
-\caption@indent=\dimen257
-\caption@parindent=\dimen258
-\caption@hangindent=\dimen259
+\caption@tempdima=\dimen195
+\captionmargin=\dimen196
+\caption@leftmargin=\dimen197
+\caption@rightmargin=\dimen198
+\caption@width=\dimen199
+\caption@indent=\dimen256
+\caption@parindent=\dimen257
+\caption@hangindent=\dimen258
 Package caption Info: memoir document class detected.
 
 (/usr/local/texlive/2026/texmf-dist/tex/latex/caption/caption-memoir.sto
 File: caption-memoir.sto 2023/09/08 v2.2c Adaption of the caption package to th
 e memoir document class (AR)
 ))
-\c@caption@flags=\count340
-\c@continuedfloat=\count341
+\c@caption@flags=\count337
+\c@continuedfloat=\count338
 Package caption Info: changepage package is loaded.
-\caption@adjustwidth@hsize=\dimen260
-\caption@adjustwidth@linewidth=\dimen261
+\caption@adjustwidth@hsize=\dimen259
+\caption@adjustwidth@linewidth=\dimen260
 )
 Package caption Info: New subtype `subfigure' on input line 238.
-\c@subfigure=\count342
+\c@subfigure=\count339
 Package caption Info: New subtype `subtable' on input line 238.
-\c@subtable=\count343
+\c@subtable=\count340
 )
 (/usr/local/texlive/2026/texmf-dist/tex/latex/footmisc/footmisc.sty
 Package: footmisc 2025/05/09 v7.0b a miscellany of footnote facilities
 \FN@temptoken=\toks28
-\footnotemargin=\dimen262
+\footnotemargin=\dimen261
 Package footmisc Info: Declaring symbol style bringhurst on input line 549.
 Package footmisc Info: Declaring symbol style chicago on input line 557.
 Package footmisc Info: Declaring symbol style wiley on input line 566.
@@ -538,23 +683,23 @@ Package: amstext 2024/11/17 v2.01 AMS text
 (/usr/local/texlive/2026/texmf-dist/tex/latex/amsmath/amsgen.sty
 File: amsgen.sty 1999/11/30 v2.0 generic functions
 \@emptytoks=\toks35
-\ex@=\dimen263
+\ex@=\dimen262
 ))
 (/usr/local/texlive/2026/texmf-dist/tex/latex/amsmath/amsbsy.sty
 Package: amsbsy 1999/11/29 v1.2d Bold Symbols
-\pmbraise@=\dimen264
+\pmbraise@=\dimen263
 )
 (/usr/local/texlive/2026/texmf-dist/tex/latex/amsmath/amsopn.sty
 Package: amsopn 2022/04/08 v2.04 operator names
 )
-\inf@bad=\count344
-LaTeX Info: Redefining \frac on input line 233.
-\uproot@=\count345
-\leftroot@=\count346
+\inf@bad=\count341
+LaTeX Info: Redefining \frac on input line 235.
+\uproot@=\count342
+\leftroot@=\count343
 LaTeX Info: Redefining \overline on input line 398.
 LaTeX Info: Redefining \colon on input line 409.
-\classnum@=\count347
-\DOTSCASE@=\count348
+\classnum@=\count344
+\DOTSCASE@=\count345
 LaTeX Info: Redefining \ldots on input line 495.
 LaTeX Info: Redefining \dots on input line 498.
 LaTeX Info: Redefining \cdots on input line 619.
@@ -564,30 +709,30 @@ LaTeX Info: Redefining \big on input line 721.
 LaTeX Info: Redefining \Big on input line 722.
 LaTeX Info: Redefining \bigg on input line 723.
 LaTeX Info: Redefining \Bigg on input line 724.
-\big@size=\dimen265
+\big@size=\dimen264
 LaTeX Font Info:    Redeclaring font encoding OML on input line 742.
 LaTeX Font Info:    Redeclaring font encoding OMS on input line 743.
-\macc@depth=\count349
+\macc@depth=\count346
 LaTeX Info: Redefining \bmod on input line 904.
 LaTeX Info: Redefining \pmod on input line 909.
 LaTeX Info: Redefining \smash on input line 939.
 LaTeX Info: Redefining \relbar on input line 969.
 LaTeX Info: Redefining \Relbar on input line 970.
-\c@MaxMatrixCols=\count350
+\c@MaxMatrixCols=\count347
 \dotsspace@=\muskip17
-\c@parentequation=\count351
-\dspbrk@lvl=\count352
+\c@parentequation=\count348
+\dspbrk@lvl=\count349
 \tag@help=\toks36
-\row@=\count353
-\column@=\count354
-\maxfields@=\count355
+\row@=\count350
+\column@=\count351
+\maxfields@=\count352
 \andhelp@=\toks37
-\eqnshift@=\dimen266
-\alignsep@=\dimen267
-\tagshift@=\dimen268
-\tagwidth@=\dimen269
-\totwidth@=\dimen270
-\lineht@=\dimen271
+\eqnshift@=\dimen265
+\alignsep@=\dimen266
+\tagshift@=\dimen267
+\tagwidth@=\dimen268
+\totwidth@=\dimen269
+\lineht@=\dimen270
 \@envbody=\toks38
 \multlinegap=\skip265
 \multlinetaggap=\skip266
@@ -597,7 +742,7 @@ LaTeX Info: Redefining \] on input line 2951.
 )
 (/usr/local/texlive/2026/texmf-dist/tex/latex/float/float.sty
 Package: float 2001/11/08 v1.3d Float enhancements (AL)
-\c@float@type=\count356
+\c@float@type=\count353
 \float@exts=\toks40
 \float@box=\box60
 \@float@everytoks=\toks41
@@ -625,6 +770,7 @@ Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO
 Package pdftexcmds Info: \pdf@primitive is available.
 Package pdftexcmds Info: \pdf@ifprimitive is available.
 Package pdftexcmds Info: \pdfdraftmode found.
+\pdftexcmds@toks=\toks42
 ))
 (/usr/local/texlive/2026/texmf-dist/tex/latex/hycolor/hycolor.sty
 Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
@@ -633,24 +779,20 @@ Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
 Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO
 )
 )
-\@linkdim=\dimen272
-\Hy@linkcounter=\count357
-\Hy@pagecounter=\count358
+\@linkdim=\dimen271
+\Hy@linkcounter=\count354
+\Hy@pagecounter=\count355
 
 (/usr/local/texlive/2026/texmf-dist/tex/latex/hyperref/pd1enc.def
 File: pd1enc.def 2026-01-29 v7.01p Hyperref: PDFDocEncoding definition (HO)
-Now handling font encoding PD1 ...
-... no UTF-8 mapping file for font encoding PD1
 )
 (/usr/local/texlive/2026/texmf-dist/tex/generic/intcalc/intcalc.sty
 Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
 )
-\Hy@SavedSpaceFactor=\count359
+\Hy@SavedSpaceFactor=\count356
 
 (/usr/local/texlive/2026/texmf-dist/tex/latex/hyperref/puenc.def
 File: puenc.def 2026-01-29 v7.01p Hyperref: PDF Unicode definition (HO)
-Now handling font encoding PU ...
-... no UTF-8 mapping file for font encoding PU
 )
 Package hyperref Info: Option `plainpages' set `false' on input line 4072.
 Package hyperref Info: Option `colorlinks' set `true' on input line 4072.
@@ -661,9 +803,9 @@ Package hyperref Info: Plain pages OFF on input line 4216.
 Package hyperref Info: Backreferencing OFF on input line 4221.
 Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
 Package hyperref Info: Bookmarks ON on input line 4468.
-\c@Hy@tempcnt=\count360
+\c@Hy@tempcnt=\count357
 LaTeX Info: Redefining \url on input line 4807.
-\XeTeXLinkMargin=\dimen273
+\XeTeXLinkMargin=\dimen272
 
 (/usr/local/texlive/2026/texmf-dist/tex/generic/bitset/bitset.sty
 Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
@@ -672,9 +814,9 @@ Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
 Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
 )
 ))
-\Fld@menulength=\count361
-\Field@Width=\dimen274
-\Fld@charsize=\dimen275
+\Fld@menulength=\count358
+\Field@Width=\dimen273
+\Fld@charsize=\dimen274
 Package hyperref Info: Hyper figures OFF on input line 6084.
 Package hyperref Info: Link nesting OFF on input line 6089.
 Package hyperref Info: Hyper index ON on input line 6092.
@@ -682,16 +824,16 @@ Package hyperref Info: backreferencing OFF on input line 6099.
 Package hyperref Info: Link coloring ON on input line 6102.
 Package hyperref Info: Link coloring with OCG OFF on input line 6109.
 Package hyperref Info: PDF/A mode OFF on input line 6114.
-\Hy@abspage=\count362
-\c@Item=\count363
-\c@Hfootnote=\count364
+\Hy@abspage=\count359
+\c@Item=\count360
+\c@Hfootnote=\count361
 )
-Package hyperref Info: Driver (autodetected): hpdftex.
+Package hyperref Info: Driver (autodetected): hluatex.
 
-(/usr/local/texlive/2026/texmf-dist/tex/latex/hyperref/hpdftex.def
-File: hpdftex.def 2026-01-29 v7.01p Hyperref driver for pdfTeX
-\Fld@listcount=\count365
-\c@bookmark@seq@number=\count366
+(/usr/local/texlive/2026/texmf-dist/tex/latex/hyperref/hluatex.def
+File: hluatex.def 2026-01-29 v7.01p Hyperref driver for luaTeX
+\Fld@listcount=\count362
+\c@bookmark@seq@number=\count363
 
 (/usr/local/texlive/2026/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
 Package: rerunfilecheck 2025-06-21 v1.11 Rerun checks for auxiliary files (HO)
@@ -705,8 +847,8 @@ Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
 \Hy@SectionHShift=\skip267
 ) (/usr/local/texlive/2026/texmf-dist/tex/latex/memoir/memhfixc.sty
 Package: memhfixc 2025/09/16 v1.24 hyperref package fixes for memoir class
-\c@memhycontfloat=\count367
-\c@mem@Hpagenote=\count368
+\c@memhycontfloat=\count364
+\c@mem@Hpagenote=\count365
 )
 (/usr/local/texlive/2026/texmf-dist/tex/latex/hypcap/hypcap.sty
 Package: hypcap 2024-07-26 v1.13 Adjusting the anchors of captions (HO)
@@ -727,31 +869,31 @@ Package: mathtools 2024/10/04 v1.31 mathematical typesetting tools
 
 (/usr/local/texlive/2026/texmf-dist/tex/latex/tools/calc.sty
 Package: calc 2025/03/01 v4.3b Infix arithmetic (KKT,FJ)
-\calc@Acount=\count369
-\calc@Bcount=\count370
-\calc@Adimen=\dimen276
-\calc@Bdimen=\dimen277
+\calc@Acount=\count366
+\calc@Bcount=\count367
+\calc@Adimen=\dimen275
+\calc@Bdimen=\dimen276
 \calc@Askip=\skip268
 \calc@Bskip=\skip269
 LaTeX Info: Redefining \setlength on input line 86.
 LaTeX Info: Redefining \addtolength on input line 87.
-\calc@Ccount=\count371
+\calc@Ccount=\count368
 \calc@Cskip=\skip270
 )
 (/usr/local/texlive/2026/texmf-dist/tex/latex/mathtools/mhsetup.sty
 Package: mhsetup 2021/03/18 v1.4 programming setup (MH)
 )
-\g_MT_multlinerow_int=\count372
-\l_MT_multwidth_dim=\dimen278
+\g_MT_multlinerow_int=\count369
+\l_MT_multwidth_dim=\dimen277
 \origjot=\skip271
-\l_MT_shortvdotswithinadjustabove_dim=\dimen279
-\l_MT_shortvdotswithinadjustbelow_dim=\dimen280
-\l_MT_above_intertext_sep=\dimen281
-\l_MT_below_intertext_sep=\dimen282
-\l_MT_above_shortintertext_sep=\dimen283
-\l_MT_below_shortintertext_sep=\dimen284
+\l_MT_shortvdotswithinadjustabove_dim=\dimen278
+\l_MT_shortvdotswithinadjustbelow_dim=\dimen279
+\l_MT_above_intertext_sep=\dimen280
+\l_MT_below_intertext_sep=\dimen281
+\l_MT_above_shortintertext_sep=\dimen282
+\l_MT_below_shortintertext_sep=\dimen283
 \xmathstrut@box=\box62
-\xmathstrut@dim=\dimen285
+\xmathstrut@dim=\dimen284
 )
 (/usr/local/texlive/2026/texmf-dist/tex/latex/adjustbox/adjustbox.sty
 Package: adjustbox 2025/02/26 v1.3c Adjusting TeX boxes (trim, clip, ...)
@@ -761,11 +903,11 @@ Package: xkeyval 2025/11/04 v2.10 package option processing (HA)
 
 (/usr/local/texlive/2026/texmf-dist/tex/generic/xkeyval/xkeyval.tex
 (/usr/local/texlive/2026/texmf-dist/tex/generic/xkeyval/xkvutils.tex
-\XKV@toks=\toks42
-\XKV@tempa@toks=\toks43
-\XKV@tempb@toks=\toks44
+\XKV@toks=\toks43
+\XKV@tempa@toks=\toks44
+\XKV@tempb@toks=\toks45
 )
-\XKV@depth=\count373
+\XKV@depth=\count370
 File: xkeyval.tex 2014/12/03 v2.7a key=value parser (HA)
 ))
 (/usr/local/texlive/2026/texmf-dist/tex/latex/adjustbox/adjcalc.sty
@@ -779,52 +921,55 @@ Package: trimclip 2025/02/21 v1.2a Trim and clip general TeX material
 Package: collectbox 2022/10/17 v0.4c Collect macro arguments as boxes
 \collectedbox=\box63
 )
-\tc@llx=\dimen286
-\tc@lly=\dimen287
-\tc@urx=\dimen288
-\tc@ury=\dimen289
-Package trimclip Info: Using driver 'tc-pdftex.def'.
+\tc@llx=\dimen285
+\tc@lly=\dimen286
+\tc@urx=\dimen287
+\tc@ury=\dimen288
+Package trimclip Info: Using driver 'tc-luatex.def'.
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/adjustbox/tc-luatex.def
+File: tc-luatex.def 2025/02/26 v1.1 Clipping driver for luatex
 
 (/usr/local/texlive/2026/texmf-dist/tex/latex/adjustbox/tc-pdftex.def
 File: tc-pdftex.def 2025/02/26 v2.3 Clipping driver for pdftex
-))
-\adjbox@Width=\dimen290
-\adjbox@Height=\dimen291
-\adjbox@Depth=\dimen292
-\adjbox@Totalheight=\dimen293
-\adjbox@pwidth=\dimen294
-\adjbox@pheight=\dimen295
-\adjbox@pdepth=\dimen296
-\adjbox@ptotalheight=\dimen297
+)))
+\adjbox@Width=\dimen289
+\adjbox@Height=\dimen290
+\adjbox@Depth=\dimen291
+\adjbox@Totalheight=\dimen292
+\adjbox@pwidth=\dimen293
+\adjbox@pheight=\dimen294
+\adjbox@pdepth=\dimen295
+\adjbox@ptotalheight=\dimen296
 
 (/usr/local/texlive/2026/texmf-dist/tex/latex/ifoddpage/ifoddpage.sty
 Package: ifoddpage 2022/10/18 v1.2 Conditionals for odd/even page detection
-\c@checkoddpage=\count374
+\c@checkoddpage=\count371
 LaTeX Info: Redefining \checkoddpage on input line 45.
 )
 (/usr/local/texlive/2026/texmf-dist/tex/latex/varwidth/varwidth.sty
 Package: varwidth 2009/03/30 ver 0.92;  Variable-width minipages
 \@vwid@box=\box64
-\sift@deathcycles=\count375
-\@vwid@loff=\dimen298
-\@vwid@roff=\dimen299
+\sift@deathcycles=\count372
+\@vwid@loff=\dimen297
+\@vwid@roff=\dimen298
 )
 ==> First Aid for varwidth.sty applied!
 ) (/usr/local/texlive/2026/texmf-dist/tex/generic/ulem/ulem.sty
 \UL@box=\box65
 \UL@hyphenbox=\box66
 \UL@skip=\skip272
-\UL@hook=\toks45
-\UL@height=\dimen300
-\UL@pe=\count376
-\UL@pixel=\dimen301
+\UL@hook=\toks46
+\UL@height=\dimen299
+\UL@pe=\count373
+\UL@pixel=\dimen300
 \ULC@box=\box67
 Package: ulem 2019/11/18
-\ULdepth=\dimen302
+\ULdepth=\dimen301
 )
 (/usr/local/texlive/2026/texmf-dist/tex/latex/algorithm2e/algorithm2e.sty
 Package: algorithm2e 2017/07/18 v5.2 algorithms environments
-\c@AlgoLine=\count377
+\c@AlgoLine=\count374
 
 (/usr/local/texlive/2026/texmf-dist/tex/latex/base/ifthen.sty
 Package: ifthen 2024/03/16 v1.1e Standard LaTeX ifthen package (DPC)
@@ -845,12 +990,12 @@ Package: relsize 2013/03/29 ver 4.1
 \skiplength=\skip279
 \algomargin=\skip280
 \skipalgocfslide=\skip281
-\algowidth=\dimen303
-\inoutsize=\dimen304
-\inoutindent=\dimen305
-\interspacetitleruled=\dimen306
-\interspacealgoruled=\dimen307
-\interspacetitleboxruled=\dimen308
+\algowidth=\dimen302
+\inoutsize=\dimen303
+\inoutindent=\dimen304
+\interspacetitleruled=\dimen305
+\interspacealgoruled=\dimen306
+\interspacetitleboxruled=\dimen307
 \algocf@ruledwidth=\skip282
 \algocf@inoutbox=\box68
 \algocf@inputbox=\box69
@@ -867,39 +1012,39 @@ Package: relsize 2013/03/29 ver 4.1
 \algoheightrule=\skip289
 \algotitleheightruledefault=\skip290
 \algotitleheightrule=\skip291
-\c@algocfline=\count378
-\c@algocfproc=\count379
-\c@algocf=\count380
+\c@algocfline=\count375
+\c@algocfproc=\count376
+\c@algocf=\count377
 \algocf@algoframe=\box74
 \algocf@algobox=\box75
 )
 (/usr/local/texlive/2026/texmf-dist/tex/latex/makecell/makecell.sty
 Package: makecell 2009/08/03 V0.1e Managing of Tab Column Heads and Cells
-\rotheadsize=\dimen309
-\c@nlinenum=\count381
-\TeXr@lab=\toks46
+\rotheadsize=\dimen308
+\c@nlinenum=\count378
+\TeXr@lab=\toks47
 )
 (/usr/local/texlive/2026/texmf-dist/tex/latex/listings/listings.sty
-\lst@mode=\count382
+\lst@mode=\count379
 \lst@gtempboxa=\box76
-\lst@token=\toks47
-\lst@length=\count383
-\lst@currlwidth=\dimen310
-\lst@column=\count384
-\lst@pos=\count385
-\lst@lostspace=\dimen311
-\lst@width=\dimen312
-\lst@newlines=\count386
-\lst@lineno=\count387
-\lst@maxwidth=\dimen313
+\lst@token=\toks48
+\lst@length=\count380
+\lst@currlwidth=\dimen309
+\lst@column=\count381
+\lst@pos=\count382
+\lst@lostspace=\dimen310
+\lst@width=\dimen311
+\lst@newlines=\count383
+\lst@lineno=\count384
+\lst@maxwidth=\dimen312
 
 (/usr/local/texlive/2026/texmf-dist/tex/latex/listings/lstpatch.sty
 File: lstpatch.sty 2025/11/14 1.11b (Carsten Heinz)
 )
 (/usr/local/texlive/2026/texmf-dist/tex/latex/listings/lstmisc.sty
 File: lstmisc.sty 2025/11/14 1.11b (Carsten Heinz)
-\c@lstnumber=\count388
-\lst@skipnumbers=\count389
+\c@lstnumber=\count385
+\lst@skipnumbers=\count386
 \lst@framebox=\box77
 )
 (/usr/local/texlive/2026/texmf-dist/tex/latex/listings/listings.cfg
@@ -919,7 +1064,7 @@ Package: xcolor 2024/09/29 v3.02 LaTeX color extensions (UK)
 (/usr/local/texlive/2026/texmf-dist/tex/latex/graphics-cfg/color.cfg
 File: color.cfg 2016/01/02 v1.6 sample color configuration
 )
-Package xcolor Info: Driver file: pdftex.def on input line 274.
+Package xcolor Info: Driver file: luatex.def on input line 274.
 
 (/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/mathcolor.ltx)
 Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1349.
@@ -934,9 +1079,9 @@ Package xcolor Info: Model `wave' substituted by `hsb' on input line 1372.
 )
 (/usr/local/texlive/2026/texmf-dist/tex/latex/colortbl/colortbl.sty
 Package: colortbl 2024/10/29 v1.0k Color table columns (DPC)
-\everycr=\toks48
+\everycr=\toks49
 \minrowclearance=\skip292
-\rownum=\count390
+\rownum=\count387
 )
 (/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/dvipsnam.def
 File: dvipsnam.def 2016/06/17 v3.0m Driver-dependent file (DPC,SPQR)
@@ -952,7 +1097,7 @@ Package: textcomp 2024/04/24 v2.1b Standard LaTeX package
 File: lstlang1.sty 2025/11/14 1.11b listings language file
 )
 (./main.aux)
-\openout1 = `main.aux'.
+\openout1 = main.aux
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 102.
 LaTeX Font Info:    ... okay on input line 102.
@@ -963,6 +1108,8 @@ LaTeX Font Info:    ... okay on input line 102.
 LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 102.
 LaTeX Font Info:    ... okay on input line 102.
 LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 102.
+LaTeX Font Info:    ... okay on input line 102.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 102.
 LaTeX Font Info:    ... okay on input line 102.
 LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 102.
 LaTeX Font Info:    ... okay on input line 102.
@@ -977,17 +1124,17 @@ LaTeX Info: Redefining \it@ccap on input line 102.
 
 (/usr/local/texlive/2026/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count391
-\scratchdimen=\dimen314
+\scratchcounter=\count388
+\scratchdimen=\dimen313
 \scratchbox=\box78
-\nofMPsegments=\count392
-\nofMParguments=\count393
-\everyMPshowfont=\toks49
-\MPscratchCnt=\count394
-\MPscratchDim=\dimen315
-\MPnumerator=\count395
-\makeMPintoPDFobject=\count396
-\everyMPtoPDFconversion=\toks50
+\nofMPsegments=\count389
+\nofMParguments=\count390
+\everyMPshowfont=\toks50
+\MPscratchCnt=\count391
+\MPscratchDim=\dimen314
+\MPnumerator=\count392
+\makeMPintoPDFobject=\count393
+\everyMPtoPDFconversion=\toks51
 ) (/usr/local/texlive/2026/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
 Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
@@ -1007,25 +1154,29 @@ Package hyperref Info: Link coloring ON on input line 102.
 
 (./main.out) (./main.out)
 \@outlinefile=\write4
-\openout4 = `main.out'.
 
-\c@lstlisting=\count397
+\openout4 = main.out
+\c@lstlisting=\count394
 <images/uniroma3-logo.png, id=108, 72.27pt x 16.1403pt>
 File: images/uniroma3-logo.png Graphic file (type png)
 <use images/uniroma3-logo.png>
-Package pdftex.def Info: images/uniroma3-logo.png  used on input line 105.
-(pdftex.def)             Requested size: 256.07741pt x 57.20604pt.
- [1
+Package luatex.def Info: images/uniroma3-logo.png  used on input line 105.
+(luatex.def)             Requested size: 256.07741pt x 57.20604pt.
 
 
-{/usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/usr/loc
-al/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc} <./images/
+LaTeX Font Warning: Font shape `T1/lmr/bx/sc' undefined
+(Font)              using `T1/lmr/bx/n' instead on input line 105.
+
+[1
+
+
+{/usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}<./images/
 uniroma3-logo.png>] (./introduzione.tex) [2
 
-]
-(./main.toc
+] (./main.toc
 LaTeX Font Info:    Trying to load font information for U+msa on input line 3.
- (/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/umsa.fd
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
 LaTeX Font Info:    Trying to load font information for U+msb on input line 3.
@@ -1038,291 +1189,299 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 ]) [6]
 Capitolo 1.
 (./capitolo1.tex
-<images/terne_dh_convenzione.pdf, id=218, 517.16411pt x 573.98994pt>
+<images/terne_dh_convenzione.pdf, id=218, 517.16412pt x 573.98993pt>
 File: images/terne_dh_convenzione.pdf Graphic file (type pdf)
 <use images/terne_dh_convenzione.pdf>
-Package pdftex.def Info: images/terne_dh_convenzione.pdf  used on input line 24
+Package luatex.def Info: images/terne_dh_convenzione.pdf  used on input line 24
 .
-(pdftex.def)             Requested size: 362.77525pt x 402.63979pt.
+(luatex.def)             Requested size: 362.77525pt x 402.63977pt.
  [1
 
 
-{/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc}]
- [2 <./images/terne_dh_convenzione.pdf>]
-<images/terne_dh_adottata.pdf, id=292, 517.16411pt x 573.98994pt>
+] [2<./images/terne_dh_convenzione.pdf>]
+LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 5
+2.
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/lm/t1lmtt.fd
+File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+<images/terne_dh_adottata.pdf, id=295, 517.16412pt x 573.98993pt>
 File: images/terne_dh_adottata.pdf Graphic file (type pdf)
 <use images/terne_dh_adottata.pdf>
-Package pdftex.def Info: images/terne_dh_adottata.pdf  used on input line 65.
-(pdftex.def)             Requested size: 362.77525pt x 402.63979pt.
- [3] [4 <./images/terne_dh_adottata.pdf>]
+Package luatex.def Info: images/terne_dh_adottata.pdf  used on input line 65.
+(luatex.def)             Requested size: 362.77525pt x 402.63977pt.
+ [3] [4<./images/terne_dh_adottata.pdf>]
 (/usr/local/texlive/2026/texmf-dist/tex/latex/listings/lstlang1.sty
 File: lstlang1.sty 2025/11/14 1.11b listings language file
-) [5])
-[6]
+)
+LaTeX Font Info:    Trying to load font information for TS1+lmtt on input line 
+118.
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/lm/ts1lmtt.fd
+File: ts1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+) [5]) [6]
 Capitolo 2.
 (./capitolo2.tex [7
 
 ] [8] [9] [10]
-<images/hw2_traiettoria_3d.png, id=409, 720.291pt x 427.8384pt>
+<images/hw2_traiettoria_3d.png, id=421, 720.291pt x 427.8384pt>
 File: images/hw2_traiettoria_3d.png Graphic file (type png)
 <use images/hw2_traiettoria_3d.png>
-Package pdftex.def Info: images/hw2_traiettoria_3d.png  used on input line 110.
+Package luatex.def Info: images/hw2_traiettoria_3d.png  used on input line 110.
 
-(pdftex.def)             Requested size: 384.1096pt x 228.15031pt.
- [11 <./images/hw2_traiettoria_3d.png (PNG copy)>] [12] [13]
-<images/hw2_op_posa_nullo.png, id=442, 585.387pt x 387.849pt>
+(luatex.def)             Requested size: 384.1096pt x 228.15031pt.
+ [11<./images/hw2_traiettoria_3d.png>]
+[12] [13]
+<images/hw2_op_posa_nullo.png, id=456, 585.387pt x 387.849pt>
 File: images/hw2_op_posa_nullo.png Graphic file (type png)
 <use images/hw2_op_posa_nullo.png>
-Package pdftex.def Info: images/hw2_op_posa_nullo.png  used on input line 197.
-(pdftex.def)             Requested size: 320.0935pt x 212.08072pt.
-<images/hw2_op_vel_acc_nullo.png, id=443, 701.019pt x 447.5922pt>
+Package luatex.def Info: images/hw2_op_posa_nullo.png  used on input line 197.
+(luatex.def)             Requested size: 320.0935pt x 212.08072pt.
+<images/hw2_op_vel_acc_nullo.png, id=457, 701.019pt x 447.5922pt>
 File: images/hw2_op_vel_acc_nullo.png Graphic file (type png)
 <use images/hw2_op_vel_acc_nullo.png>
-Package pdftex.def Info: images/hw2_op_vel_acc_nullo.png  used on input line 20
+Package luatex.def Info: images/hw2_op_vel_acc_nullo.png  used on input line 20
 4.
-(pdftex.def)             Requested size: 367.04082pt x 234.35425pt.
- [14 <./images/hw2_op_posa_nullo.png (PNG copy)>]
-<images/hw2_op_errori_nullo.png, id=452, 714.5094pt x 446.6286pt>
+(luatex.def)             Requested size: 367.04082pt x 234.35425pt.
+ [14<./images/hw2_op_posa_nullo.png>]
+<images/hw2_op_errori_nullo.png, id=467, 714.5094pt x 446.6286pt>
 File: images/hw2_op_errori_nullo.png Graphic file (type png)
 <use images/hw2_op_errori_nullo.png>
-Package pdftex.def Info: images/hw2_op_errori_nullo.png  used on input line 216
+Package luatex.def Info: images/hw2_op_errori_nullo.png  used on input line 216
 .
-(pdftex.def)             Requested size: 358.50316pt x 224.09065pt.
-<images/hw2_op_errori_nonullo.png, id=453, 708.7278pt x 443.7378pt>
+(luatex.def)             Requested size: 358.50316pt x 224.09065pt.
+<images/hw2_op_errori_nonullo.png, id=468, 708.7278pt x 443.7378pt>
 File: images/hw2_op_errori_nonullo.png Graphic file (type png)
 <use images/hw2_op_errori_nonullo.png>
-Package pdftex.def Info: images/hw2_op_errori_nonullo.png  used on input line 2
+Package luatex.def Info: images/hw2_op_errori_nonullo.png  used on input line 2
 23.
-(pdftex.def)             Requested size: 358.50316pt x 224.4616pt.
- [15 <./images/hw2_op_vel_acc_nullo.png (PNG copy)>] [16 <./images/hw2_op_error
-i_nullo.png (PNG copy)> <./images/hw2_op_errori_nonullo.png (PNG copy)>]
-<images/hw2_giunti_nullo.png, id=470, 697.1646pt x 442.7742pt>
+(luatex.def)             Requested size: 358.50316pt x 224.4616pt.
+ [15<./images/hw2_op_vel_acc_nullo.png>] [16<./images/hw2_op_errori_nullo.png><.
+/images/hw2_op_errori_nonullo.png>]
+<images/hw2_giunti_nullo.png, id=486, 697.1646pt x 442.7742pt>
 File: images/hw2_giunti_nullo.png Graphic file (type png)
 <use images/hw2_giunti_nullo.png>
-Package pdftex.def Info: images/hw2_giunti_nullo.png  used on input line 245.
-(pdftex.def)             Requested size: 358.50316pt x 227.69006pt.
-<images/hw2_giunti_nonullo.png, id=471, 697.1646pt x 442.7742pt>
+Package luatex.def Info: images/hw2_giunti_nullo.png  used on input line 245.
+(luatex.def)             Requested size: 358.50316pt x 227.69006pt.
+<images/hw2_giunti_nonullo.png, id=487, 697.1646pt x 442.7742pt>
 File: images/hw2_giunti_nonullo.png Graphic file (type png)
 <use images/hw2_giunti_nonullo.png>
-Package pdftex.def Info: images/hw2_giunti_nonullo.png  used on input line 252.
+Package luatex.def Info: images/hw2_giunti_nonullo.png  used on input line 252.
 
-(pdftex.def)             Requested size: 358.50316pt x 227.69006pt.
-<images/hw2_limiti_nullo.png, id=472, 691.383pt x 434.1018pt>
+(luatex.def)             Requested size: 358.50316pt x 227.69006pt.
+<images/hw2_limiti_nullo.png, id=488, 691.383pt x 434.1018pt>
 File: images/hw2_limiti_nullo.png Graphic file (type png)
 <use images/hw2_limiti_nullo.png>
-Package pdftex.def Info: images/hw2_limiti_nullo.png  used on input line 264.
-(pdftex.def)             Requested size: 358.50316pt x 225.09172pt.
-<images/hw2_limiti_nonullo.png, id=473, 696.201pt x 434.1018pt>
+Package luatex.def Info: images/hw2_limiti_nullo.png  used on input line 264.
+(luatex.def)             Requested size: 358.50316pt x 225.09172pt.
+<images/hw2_limiti_nonullo.png, id=489, 696.201pt x 434.1018pt>
 File: images/hw2_limiti_nonullo.png Graphic file (type png)
 <use images/hw2_limiti_nonullo.png>
-Package pdftex.def Info: images/hw2_limiti_nonullo.png  used on input line 271.
+Package luatex.def Info: images/hw2_limiti_nonullo.png  used on input line 271.
 
-(pdftex.def)             Requested size: 358.50316pt x 223.53513pt.
- [17] [18 <./images/hw2_giunti_nullo.png (PNG copy)> <./images/hw2_giunti_nonul
-lo.png (PNG copy)>]
-[19 <./images/hw2_limiti_nullo.png (PNG copy)> <./images/hw2_limiti_nonullo.png
- (PNG copy)>]
-<images/hw2_singolarita_nullo.png, id=491, 704.8734pt x 444.2196pt>
+(luatex.def)             Requested size: 358.50316pt x 223.53513pt.
+ [17] [18<./images/hw2_giunti_nullo.png><./images/hw2_giunti_nonullo.png>]
+[19<./images/hw2_limiti_nullo.png><./images/hw2_limiti_nonullo.png>]
+<images/hw2_singolarita_nullo.png, id=507, 704.8734pt x 444.2196pt>
 File: images/hw2_singolarita_nullo.png Graphic file (type png)
 <use images/hw2_singolarita_nullo.png>
-Package pdftex.def Info: images/hw2_singolarita_nullo.png  used on input line 2
+Package luatex.def Info: images/hw2_singolarita_nullo.png  used on input line 2
 92.
-(pdftex.def)             Requested size: 358.50316pt x 225.93895pt.
-<images/hw2_singolarita_nonullo.png, id=492, 704.8734pt x 444.2196pt>
+(luatex.def)             Requested size: 358.50316pt x 225.93895pt.
+<images/hw2_singolarita_nonullo.png, id=508, 704.8734pt x 444.2196pt>
 File: images/hw2_singolarita_nonullo.png Graphic file (type png)
 <use images/hw2_singolarita_nonullo.png>
-Package pdftex.def Info: images/hw2_singolarita_nonullo.png  used on input line
+Package luatex.def Info: images/hw2_singolarita_nonullo.png  used on input line
  299.
-(pdftex.def)             Requested size: 358.50316pt x 225.93895pt.
+(luatex.def)             Requested size: 358.50316pt x 225.93895pt.
 ) [20
 
-] [21 <./images/hw2_singolarita_nullo.png (PNG copy)> <./images/hw2_singolarita
-_nonullo.png (PNG copy)>]
+]
+[21<./images/hw2_singolarita_nullo.png><./images/hw2_singolarita_nonullo.png>]
 Capitolo 3.
 (./capitolo3.tex [22
 
-] [23] [24] [25]
-<images/[PD_CG] Spazio dei Giunti - Inseguimento e Limiti.png, id=530, 582.978p
+] [23] [24]
+<images/[PD_CG] Spazio dei Giunti - Inseguimento e Limiti.png, id=541, 582.978p
 t x 391.2216pt>
 File: images/[PD_CG] Spazio dei Giunti - Inseguimento e Limiti.png Graphic file
  (type png)
 <use images/[PD_CG] Spazio dei Giunti - Inseguimento e Limiti.png>
-Package pdftex.def Info: images/[PD_CG] Spazio dei Giunti - Inseguimento e Limi
-ti.png  used on input line 105.
-(pdftex.def)             Requested size: 405.45047pt x 272.08626pt.
- [26]
-<images/[PD_CG] Spazio dei Giunti - Errori di Inseguimento.png, id=535, 599.359
+Package luatex.def Info: images/[PD_CG] Spazio dei Giunti - Inseguimento e Limi
+ti.png  used on input line 110.
+(luatex.def)             Requested size: 405.45047pt x 272.08626pt.
+ [25]
+<images/[PD_CG] Spazio dei Giunti - Errori di Inseguimento.png, id=549, 599.359
 2pt x 388.3308pt>
 File: images/[PD_CG] Spazio dei Giunti - Errori di Inseguimento.png Graphic fil
 e (type png)
 <use images/[PD_CG] Spazio dei Giunti - Errori di Inseguimento.png>
-Package pdftex.def Info: images/[PD_CG] Spazio dei Giunti - Errori di Inseguime
-nto.png  used on input line 112.
-(pdftex.def)             Requested size: 405.45047pt x 262.69858pt.
- [27 <./images/[PD_CG] Spazio dei Giunti - Inseguimento e Limiti.png (PNG copy)
->]
-<images/[PD_CG] Coppie di Controllo ai Giunti.png, id=540, 602.7318pt x 394.594
+Package luatex.def Info: images/[PD_CG] Spazio dei Giunti - Errori di Inseguime
+nto.png  used on input line 117.
+(luatex.def)             Requested size: 384.1096pt x 248.8686pt.
+ [26<./images/[PD_CG] Spazio dei Giunti - Inseguimento e Limiti.png>]
+<images/[PD_CG] Coppie di Controllo ai Giunti.png, id=554, 602.7318pt x 394.594
 2pt>
 File: images/[PD_CG] Coppie di Controllo ai Giunti.png Graphic file (type png)
 <use images/[PD_CG] Coppie di Controllo ai Giunti.png>
-Package pdftex.def Info: images/[PD_CG] Coppie di Controllo ai Giunti.png  used
- on input line 119.
-(pdftex.def)             Requested size: 405.45047pt x 265.44244pt.
- [28 <./images/[PD_CG] Spazio dei Giunti - Errori di Inseguimento.png (PNG copy
-)>]
-<images/[PD_CG] Spazio Operativo - Posa ed Errori.png, id=545, 585.387pt x 387.
+Package luatex.def Info: images/[PD_CG] Coppie di Controllo ai Giunti.png  used
+ on input line 124.
+(luatex.def)             Requested size: 362.77525pt x 237.49892pt.
+<images/[PD_CG] Spazio Operativo - Posa ed Errori.png, id=555, 585.387pt x 387.
 849pt>
 File: images/[PD_CG] Spazio Operativo - Posa ed Errori.png Graphic file (type p
 ng)
 <use images/[PD_CG] Spazio Operativo - Posa ed Errori.png>
-Package pdftex.def Info: images/[PD_CG] Spazio Operativo - Posa ed Errori.png  
-used on input line 126.
-(pdftex.def)             Requested size: 405.45047pt x 268.634pt.
- [29 <./images/[PD_CG] Coppie di Controllo ai Giunti.png (PNG copy)>]
-<images/[PD_CG] Traiettoria 3D End-Effector.png, id=550, 642.2394pt x 341.5962p
+Package luatex.def Info: images/[PD_CG] Spazio Operativo - Posa ed Errori.png  
+used on input line 131.
+(luatex.def)             Requested size: 405.45047pt x 268.634pt.
+ [27<./images/[PD_CG] Spazio dei Giunti - Errori di Inseguimento.png><./images/[
+PD_CG] Coppie di Controllo ai Giunti.png>]
+<images/[PD_CG] Traiettoria 3D End-Effector.png, id=560, 642.2394pt x 341.5962p
 t>
 File: images/[PD_CG] Traiettoria 3D End-Effector.png Graphic file (type png)
 <use images/[PD_CG] Traiettoria 3D End-Effector.png>
-Package pdftex.def Info: images/[PD_CG] Traiettoria 3D End-Effector.png  used o
-n input line 133.
-(pdftex.def)             Requested size: 384.1096pt x 204.30254pt.
- [30 <./images/[PD_CG] Spazio Operativo - Posa ed Errori.png (PNG copy)> <./ima
-ges/[PD_CG] Traiettoria 3D End-Effector.png (PNG copy)>]
-<images/[DI] Spazio dei Giunti - Inseguimento e Limiti.png, id=560, 582.978pt x
+Package luatex.def Info: images/[PD_CG] Traiettoria 3D End-Effector.png  used o
+n input line 138.
+(luatex.def)             Requested size: 405.45047pt x 215.655pt.
+ [28<./images/[PD_CG] Spazio Operativo - Posa ed Errori.png><./images/[PD_CG] Tr
+aiettoria 3D End-Effector.png>]
+<images/[DI] Spazio dei Giunti - Inseguimento e Limiti.png, id=570, 582.978pt x
  390.7398pt>
 File: images/[DI] Spazio dei Giunti - Inseguimento e Limiti.png Graphic file (t
 ype png)
 <use images/[DI] Spazio dei Giunti - Inseguimento e Limiti.png>
-Package pdftex.def Info: images/[DI] Spazio dei Giunti - Inseguimento e Limiti.
-png  used on input line 147.
-(pdftex.def)             Requested size: 405.45047pt x 271.75117pt.
-<images/[DI] Spazio dei Giunti - Errori di Inseguimento.png, id=561, 594.5412pt
+Package luatex.def Info: images/[DI] Spazio dei Giunti - Inseguimento e Limiti.
+png  used on input line 154.
+(luatex.def)             Requested size: 405.45047pt x 271.75117pt.
+<images/[DI] Spazio dei Giunti - Errori di Inseguimento.png, id=571, 594.5412pt
  x 388.3308pt>
 File: images/[DI] Spazio dei Giunti - Errori di Inseguimento.png Graphic file (
 type png)
 <use images/[DI] Spazio dei Giunti - Errori di Inseguimento.png>
-Package pdftex.def Info: images/[DI] Spazio dei Giunti - Errori di Inseguimento
-.png  used on input line 154.
-(pdftex.def)             Requested size: 405.45047pt x 264.82582pt.
- [31 <./images/[DI] Spazio dei Giunti - Inseguimento e Limiti.png (PNG copy)>]
-<images/[DI] Coppie di Controllo ai Giunti.png, id=567, 602.7318pt x 394.5942pt
+Package luatex.def Info: images/[DI] Spazio dei Giunti - Errori di Inseguimento
+.png  used on input line 161.
+(luatex.def)             Requested size: 384.1096pt x 250.88326pt.
+ [29<./images/[DI] Spazio dei Giunti - Inseguimento e Limiti.png>]
+<images/[DI] Coppie di Controllo ai Giunti.png, id=577, 602.7318pt x 394.5942pt
 >
 File: images/[DI] Coppie di Controllo ai Giunti.png Graphic file (type png)
 <use images/[DI] Coppie di Controllo ai Giunti.png>
-Package pdftex.def Info: images/[DI] Coppie di Controllo ai Giunti.png  used on
- input line 161.
-(pdftex.def)             Requested size: 405.45047pt x 265.44244pt.
- [32 <./images/[DI] Spazio dei Giunti - Errori di Inseguimento.png (PNG copy)>]
-<images/[DI] Spazio Operativo - Posa ed Errori.png, id=572, 585.387pt x 387.849
+Package luatex.def Info: images/[DI] Coppie di Controllo ai Giunti.png  used on
+ input line 168.
+(luatex.def)             Requested size: 362.77525pt x 237.49892pt.
+<images/[DI] Spazio Operativo - Posa ed Errori.png, id=578, 585.387pt x 387.849
 pt>
 File: images/[DI] Spazio Operativo - Posa ed Errori.png Graphic file (type png)
 
 <use images/[DI] Spazio Operativo - Posa ed Errori.png>
-Package pdftex.def Info: images/[DI] Spazio Operativo - Posa ed Errori.png  use
-d on input line 168.
-(pdftex.def)             Requested size: 405.45047pt x 268.634pt.
- [33 <./images/[DI] Coppie di Controllo ai Giunti.png (PNG copy)>]
-<images/[DI] Traiettoria 3D End-Effector.png, id=577, 642.7212pt x 341.5962pt>
+Package luatex.def Info: images/[DI] Spazio Operativo - Posa ed Errori.png  use
+d on input line 175.
+(luatex.def)             Requested size: 405.45047pt x 268.634pt.
+ [30<./images/[DI] Spazio dei Giunti - Errori di Inseguimento.png><./images/[DI]
+ Coppie di Controllo ai Giunti.png>]
+<images/[DI] Traiettoria 3D End-Effector.png, id=583, 642.7212pt x 341.5962pt>
 File: images/[DI] Traiettoria 3D End-Effector.png Graphic file (type png)
 <use images/[DI] Traiettoria 3D End-Effector.png>
-Package pdftex.def Info: images/[DI] Traiettoria 3D End-Effector.png  used on i
-nput line 175.
-(pdftex.def)             Requested size: 384.1096pt x 204.14616pt.
-
-[34 <./images/[DI] Spazio Operativo - Posa ed Errori.png (PNG copy)> <./images/
-[DI] Traiettoria 3D End-Effector.png (PNG copy)>]
-<images/Confronto PD+Gravita vs Dinamica Inversa - Norme Errori.png, id=587, 59
+Package luatex.def Info: images/[DI] Traiettoria 3D End-Effector.png  used on i
+nput line 182.
+(luatex.def)             Requested size: 405.45047pt x 215.4882pt.
+ [31<./images/[DI] Spazio Operativo - Posa ed Errori.png><./images/[DI] Traietto
+ria 3D End-Effector.png>]
+<images/Confronto PD+Gravita vs Dinamica Inversa - Norme Errori.png, id=593, 59
 6.4684pt x 394.5942pt>
 File: images/Confronto PD+Gravita vs Dinamica Inversa - Norme Errori.png Graphi
 c file (type png)
 <use images/Confronto PD+Gravita vs Dinamica Inversa - Norme Errori.png>
-Package pdftex.def Info: images/Confronto PD+Gravita vs Dinamica Inversa - Norm
-e Errori.png  used on input line 192.
-(pdftex.def)             Requested size: 405.45047pt x 268.23619pt.
- [35]
-<images/Confronto Errori ai Singoli Giunti.png, id=592, 582.978pt x 394.5942pt>
+Package luatex.def Info: images/Confronto PD+Gravita vs Dinamica Inversa - Norm
+e Errori.png  used on input line 199.
+(luatex.def)             Requested size: 362.77525pt x 240.00366pt.
+
+[32]
+<images/Confronto Errori ai Singoli Giunti.png, id=599, 582.978pt x 394.5942pt>
 
 File: images/Confronto Errori ai Singoli Giunti.png Graphic file (type png)
 <use images/Confronto Errori ai Singoli Giunti.png>
-Package pdftex.def Info: images/Confronto Errori ai Singoli Giunti.png  used on
- input line 199.
-(pdftex.def)             Requested size: 405.45047pt x 274.43182pt.
- [36 <./images/Confronto PD+Gravita vs Dinamica Inversa - Norme Errori.png (PNG
- copy)>]
-<images/Confronto Coppie di Controllo ai Giunti.png, id=597, 597.432pt x 391.22
+Package luatex.def Info: images/Confronto Errori ai Singoli Giunti.png  used on
+ input line 206.
+(luatex.def)             Requested size: 362.77525pt x 245.54901pt.
+<images/Confronto Coppie di Controllo ai Giunti.png, id=600, 597.432pt x 391.22
 16pt>
 File: images/Confronto Coppie di Controllo ai Giunti.png Graphic file (type png
 )
 <use images/Confronto Coppie di Controllo ai Giunti.png>
-Package pdftex.def Info: images/Confronto Coppie di Controllo ai Giunti.png  us
-ed on input line 206.
-(pdftex.def)             Requested size: 405.45047pt x 265.51378pt.
-) [37 <./images/Confronto Errori ai Singoli Giunti.png (PNG copy)>] [38 <./imag
-es/Confronto Coppie di Controllo ai Giunti.png (PNG copy)>] (./main.bbl
+Package luatex.def Info: images/Confronto Coppie di Controllo ai Giunti.png  us
+ed on input line 213.
+(luatex.def)             Requested size: 405.45047pt x 265.51378pt.
+) [33<./images/Confronto PD+Gravita vs Dinamica Inversa - Norme Errori.png><./im
+ages/Confronto Errori ai Singoli Giunti.png>] [34<./images/Confronto Coppie di C
+ontrollo ai Giunti.png>] (./main.bbl
 bibitemlist
-) [39
+) [35
 
 
 ]
 \tf@toc=\write5
-\openout5 = `main.toc'.
 
+\openout5 = main.toc
 \tf@lof=\write6
-\openout6 = `main.lof'.
 
+\openout6 = main.lof
  (./main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2020/03/25>
  ***********
+
+
+LaTeX Font Warning: Some font shapes were not available, defaults substituted.
+
 Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 65237DB540304F2BCF2B35F3905823AD;6247.
- ) 
-Here is how much of TeX's memory you used:
- 22957 strings out of 467525
- 368995 string characters out of 5418982
- 1045093 words of memory out of 5000000
- 51391 multiletter control sequences out of 15000+600000
- 654366 words of font info for 100 fonts, out of 8000000 for 9000
- 1141 hyphenation exceptions out of 8191
- 99i,14n,107p,910b,1792s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb
-></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb>
-</usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></
-usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></us
-r/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/
-local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/lo
-cal/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/local
-/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/te
-xlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texli
-ve/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/local/texlive/
-2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2
-026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/local/texlive/202
-6/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/local/texlive/2026/
-texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/local/texlive/2026/te
-xmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></usr/local/texlive/202
-6/texmf-dist/fonts/type1/public/cm-super/sfbx0800.pfb></usr/local/texlive/2026/
-texmf-dist/fonts/type1/public/cm-super/sfbx1095.pfb></usr/local/texlive/2026/te
-xmf-dist/fonts/type1/public/cm-super/sfbx1200.pfb></usr/local/texlive/2026/texm
-f-dist/fonts/type1/public/cm-super/sfbx1440.pfb></usr/local/texlive/2026/texmf-
-dist/fonts/type1/public/cm-super/sfbx2074.pfb></usr/local/texlive/2026/texmf-di
-st/fonts/type1/public/cm-super/sfbx2488.pfb></usr/local/texlive/2026/texmf-dist
-/fonts/type1/public/cm-super/sfrm0600.pfb></usr/local/texlive/2026/texmf-dist/f
-onts/type1/public/cm-super/sfrm0800.pfb></usr/local/texlive/2026/texmf-dist/fon
-ts/type1/public/cm-super/sfrm0900.pfb></usr/local/texlive/2026/texmf-dist/fonts
-/type1/public/cm-super/sfrm1000.pfb></usr/local/texlive/2026/texmf-dist/fonts/t
-ype1/public/cm-super/sfrm1095.pfb></usr/local/texlive/2026/texmf-dist/fonts/typ
-e1/public/cm-super/sfrm1200.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1
-/public/cm-super/sfrm1440.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/p
-ublic/cm-super/sfrm1728.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/pub
-lic/cm-super/sfti1095.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/publi
-c/cm-super/sftt0900.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/
-cm-super/sftt1095.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm
--super/sfxc2074.pfb>
-Output written on main.pdf (45 pages, 3289849 bytes).
-PDF statistics:
- 786 PDF objects out of 1000 (max. 8388607)
- 552 compressed objects within 6 object streams
- 126 named destinations out of 1000 (max. 500000)
- 344 words of extra memory for PDF output out of 10000 (max. 10000000)
+)
+
+Here is how much of LuaTeX's memory you used:
+ 23377 strings out of 476076
+ 125061,1144653 words of node,token memory allocated
+ 1456 words of node memory still in use:
+   7 hlist, 2 vlist, 2 rule, 5 glue, 4 kern, 1 glyph, 59 attribute, 209 glue_spe
+c, 30 attribute_list, 2 write nodes
+   avail lists: 1:7,2:2739,3:207,4:1348,5:1298,6:68,7:7415,8:81,9:3179,10:36,11:
+601
+ 45099 multiletter control sequences out of 65536+600000
+ 86 fonts using 5741487 bytes
+ 99i,14n,101p,904b,1279s stack positions out of 10000i,1000n,20000p,200000b,200000s
+{/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc}{/usr/local/tex
+live/2026/texmf-dist/fonts/enc/dvips/lm/lm-ts1.enc}</usr/local/texlive/2026/texm
+f-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2026/texmf-
+dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2026/texmf-di
+st/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/local/texlive/2026/texmf-dist/
+fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/local/texlive/2026/texmf-dist/fon
+ts/type1/public/amsfonts/cm/cmmi9.pfb></usr/local/texlive/2026/texmf-dist/fonts/
+type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2026/texmf-dist/fonts/typ
+e1/public/amsfonts/cm/cmr6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/p
+ublic/amsfonts/cm/cmr7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/publi
+c/amsfonts/cm/cmr8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/am
+sfonts/cm/cmr9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfon
+ts/cm/cmsy10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts
+/cm/cmsy6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm
+/cmsy8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cm
+sy9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbx10.pfb></u
+sr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbx12.pfb></usr/local/te
+xlive/2026/texmf-dist/fonts/type1/public/lm/lmbx8.pfb></usr/local/texlive/2026/t
+exmf-dist/fonts/type1/public/lm/lmr10.pfb></usr/local/texlive/2026/texmf-dist/fo
+nts/type1/public/lm/lmr12.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/pu
+blic/lm/lmr17.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr6
+.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr8.pfb></usr/lo
+cal/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr9.pfb></usr/local/texlive/2
+026/texmf-dist/fonts/type1/public/lm/lmri10.pfb></usr/local/texlive/2026/texmf-d
+ist/fonts/type1/public/lm/lmtt10.pfb></usr/local/texlive/2026/texmf-dist/fonts/t
+ype1/public/lm/lmtt9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/
+amsfonts/symbols/msbm10.pfb>
+Output written on main.pdf (41 pages, 3240341 bytes).
+
+PDF statistics: 713 PDF objects out of 1000 (max. 8388607)
+ 524 compressed objects within 6 object streams
+ 122 named destinations out of 1000 (max. 1048576)
+ 209 words of extra memory for PDF output out of 10000 (max. 100000000)
 

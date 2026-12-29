@@ -9,13 +9,14 @@
 \section{Architettura di simulazione dinamica e implementazione}
 \label{sec:hw3-architettura}
 
-Nell'Homework~3 la traiettoria articolare $(q_d(t), \dot{q}_d(t), \ddot{q}_d(t))$ ottenuta mediante l'inversione cinematica dell'Homework~2 (con passo $T = 0.001$~s, durata complessiva $10.0$~s e medesima convenzione DH con asse $x_4$ verso il polso) viene utilizzata come segnale di riferimento per il controllo dinamico del manipolatore nello spazio dei giunti.
+Nell'Homework~3 la traiettoria $(q_d(t), \dot{q}_d(t), \ddot{q}_d(t))$ ottenuta mediante l'inversione cinematica dell'Homework~2 (con passo $T = 0.001$~s, durata complessiva $10.0$~s e medesima convenzione DH con asse $x_4$ verso il polso) viene utilizzata come segnale di riferimento per il controllo dinamico del manipolatore nello spazio dei giunti.
 
-Poich\'e l'ambiente CoppeliaSim svolge il ruolo di visualizzatore cinematico (ricevendo le posizioni articolari tramite \texttt{simulator.moveLeftArm(q)}), l'intera dinamica del braccio sinistro di Reachy~2 \`e simulata in ciclo chiuso in MATLAB all'interno della funzione \texttt{controller.m}:
+\noindent
+L'intera dinamica del braccio \`e simulata a ciclo chiuso in MATLAB all'interno della funzione \texttt{controller.m}:
 \begin{lstlisting}[language=Matlab]
 [Q, dQ, TAU] = controller(controllore, q0, qd, dqd, ddqd);
 \end{lstlisting}
-dove il parametro \texttt{controllore} seleziona la legge di controllo da applicare (\texttt{'PD\_CG'} oppure \texttt{'DI'}). Ad ogni istante $k = 1, \dots, N$, il ciclo chiuso esegue in sequenza:
+dove il parametro \texttt{controllore} seleziona la legge di controllo da applicare (\texttt{'PD\_CG'} oppure \texttt{'DI'}, rispettivamente PD + Compensazione di Gravità e Dinamica Inversa). Ad ogni istante $k = 1, \dots, N$, il ciclo esegue in sequenza:
 \begin{enumerate}
     \item il calcolo della coppia di controllo $\tau_k \in \mathbb{R}^7$ in funzione dello stato corrente $(q_k, \dot{q}_k)$ e del riferimento $(q_{d,k}, \dot{q}_{d,k}, \ddot{q}_{d,k})$;
     \item il calcolo dell'accelerazione articolare reale tramite il modello dinamico diretto fornito:
@@ -23,11 +24,10 @@ dove il parametro \texttt{controllore} seleziona la legge di controllo da applic
 ddq = direct_dynamics([tau; q; dq]);
     \end{lstlisting}
     che valuta $\ddot{q}_k = B(q_k)^{-1}\big(\tau_k - C(q_k, \dot{q}_k)\dot{q}_k - F\dot{q}_k - g(q_k)\big)$;
-    \item l'aggiornamento dello stato mediante integrazione di Eulero semi-implicita (simplettica) con passo $dT = 0.001$~s:
+    \item l'aggiornamento dello stato mediante integrazione di Eulero in avanti con passo $dT = 0.001$~s:
     \[
     \dot{q}_{k+1} = \dot{q}_k + \ddot{q}_k\,dT, \qquad q_{k+1} = q_k + \dot{q}_{k+1}\,dT,
     \]
-    pi\`u stabile di Eulero esplicito puro in presenza di guadagni elevati e di forti differenze di scala tra le inerzie dei giunti prossimali e distali.
 \end{enumerate}
 
 \noindent
@@ -43,16 +43,18 @@ Il primo controllore \`e implementato nella funzione \texttt{pd\_gravity\_comp.m
 \[
 \tau = g(q) + K_P (q_d - q) + K_D (\dot{q}_d - \dot{q}),
 \]
-dove il vettore gravitazionale $g(q)$ \`e valutato sulla configurazione reale del manipolatore tramite \texttt{gravity\_vec(q)}, mentre l'azione derivativa utilizza l'errore di velocit\`a $\dot{\tilde{q}} = \dot{q}_d - \dot{q}$ per migliorare l'inseguimento lungo una traiettoria variante nel tempo.
+dove il vettore gravitazionale $g(q)$ \`e valutato sulla configurazione reale del manipolatore tramite \texttt{gravity\_vec(q)}, mentre l'azione proporzionale e quella derivativa utilizzano rispettivamente l'errore di posizione $\tilde{q} = q_d - q$ e quello di velocit\`a $\dot{\tilde{q}} = \dot{q}_d - \dot{q}$.
 
-La taratura dei guadagni $K_P, K_D \in \mathbb{R}^{7\times 7}$ \`e un passaggio critico a causa della forte disomogeneit\`a dinamica del modello fornito: in particolare, i giunti prossimali (spalla e gomito, giunti 1--4) presentano inerzie e coefficienti di attrito viscoso molto elevati ($B_{11} = 150\text{ kg}\cdot\text{m}^2$, $F_{1\dots 4} \in [25.5,\ 47.1]\text{ Nm}\cdot\text{s/rad}$), mentre i giunti del polso (5--7) hanno inerzie e attriti di ordini di grandezza inferiori ($F_{5\dots 7} \in [1.1,\ 5.1]\text{ Nm}\cdot\text{s/rad}$).
+\noindent
+La taratura dei guadagni $K_P, K_D \in \mathbb{R}^{7\times 7}$ \`e avvenuta per step a causa di una forte differenza dinamica tra i vari giunti: in particolare, i giunti di spalla e gomito presentano inerzie molto elevate, mentre i giunti del polso hanno inerzie molto minori.
 Una scelta uniforme $K_P = 100\,I_7$, $K_D = 20\,I_7$ produce infatti una banda troppo bassa sui primi quattro giunti ($\omega_{n,1} = \sqrt{K_{P,1}/B_{11}} \approx 0.82$~rad/s), causando ritardi di inseguimento superiori a $115^\circ$ sul giunto~1 e l'urto del cappello durante il movimento.
 
-Per evitare scelte arbitrarie e scalare correttamente l'azione di controllo su ciascun grado di libert\`a, i guadagni sono stati dimensionati a partire dalla diagonale della matrice di inerzia valutata nella configurazione iniziale, $b_0 = \operatorname{diag}(B(q_0))$, imponendo smorzamento critico $\zeta = 1$ (assenza di sovraelongazione) e una pulsazione naturale target $\omega_n$ comune:
+\noindent
+Per evitare scelte arbitrarie e scalare correttamente l'azione di controllo su ciascun grado di libert\`a, i guadagni sono stati tarati a partire dai valori sulla diagonale della matrice di inerzia valutata nella configurazione iniziale, $b_0 = \operatorname{diag}(B(q_0))$, imponendo smorzamento critico $\zeta = 1$ (assenza di sovraelongazione) e una pulsazione naturale target $\omega_n$ comune:
 \[
 K_P = \omega_n^2 \operatorname{diag}(b_0), \qquad K_D = 2\zeta\omega_n \operatorname{diag}(b_0).
 \]
-Poich\'e il controllore PD con compensazione di gravit\`a non compensa i termini inerziali, centrifughi/Coriolis e di attrito viscoso, a parit\`a di banda nominale con la dinamica inversa ($\omega_n = 10$~rad/s) l'errore di inseguimento durante le fasi pi\`u rapide rimane elevato; si \`e pertanto scelto un valore sensibilmente maggiore, $\omega_n = 100$~rad/s (con $\zeta = 1$), calcolando $b_0$ una sola volta in \texttt{controller.m} prima del ciclo di integrazione.
+Poich\'e il controllore PD con compensazione di gravit\`a non compensa i termini inerziali, centrifughi/Coriolis e di attrito viscoso, a parit\`a di pulsazione naturale nominale con la dinamica inversa ($\omega_n = 10$~rad/s) l'errore di inseguimento durante le fasi pi\`u rapide rimane elevato; si \`e pertanto scelto un valore maggiore di $\omega_n = 100$~rad/s (con $\zeta = 1$).
 
 \subsection{Controllo a dinamica inversa}
 \label{subsec:hw3-di}
@@ -63,6 +65,7 @@ Il secondo controllore \`e implementato nella funzione \texttt{inverse\_dynamics
 \]
 con $n(q, \dot{q}) = C(q, \dot{q})\dot{q} + F\dot{q} + g(q)$ calcolato sullo stato effettivo $(q, \dot{q})$ mediante le funzioni \texttt{centrifugal\_coriolis\_vec}, \texttt{friction\_vec} e \texttt{gravity\_vec}, e $B(q)$ ottenuto tramite \texttt{inertia\_mat(q)}.
 
+\noindent
 Grazie alla compensazione esatta delle non linearit\`a e degli accoppiamenti dinamici, la dinamica dell'errore risulta linearizzata e disaccoppiata su ciascun giunto ($\ddot{\tilde{q}}_i + K_{D,i}\dot{\tilde{q}}_i + K_{P,i}\tilde{q}_i = 0$). \`E quindi sufficiente adottare guadagni moderati e identici per tutti e sette i giunti, fissando $\omega_n = 10$~rad/s e smorzamento critico $\zeta = 1$:
 \[
 K_P = \omega_n^2 I_7 = 100\,I_7, \qquad K_D = 2\zeta\omega_n I_7 = 20\,I_7.
@@ -82,11 +85,11 @@ Entrambe le leggi di controllo sono state valutate sulla traiettoria completa di
 Metrica & PD + Gravit\`a ($\omega_n = 100$~rad/s) & Dinamica Inversa ($\omega_n = 10$~rad/s) \\
 \hline
 Giunti nei limiti articolari & $7 / 7$ & $7 / 7$ \\
-$\max_t \|e_q(t)\|_2$ (spazio giunti) & $5.412$~mrad & $\sim 3.1 \times 10^{-16}$~rad \\
+$\max_t \|e_q(t)\|$ (spazio giunti) & $5.412$~mrad & $\sim 3.1 \times 10^{-16}$~rad \\
 $\max_t |e_{q,i}(t)|$ (peggior giunto) & $5.124$~mrad ($q_6$) & $\sim 2.2 \times 10^{-16}$~rad \\
-$\max_t \|e_p(t)\|_2$ (rispetto a $p_d$) & $3.01$~mm & $1.75$~mm \\
-$\max_t \|e_\phi(t)\|_2$ (rispetto a $\phi_d$) & $5.94$~mrad & $2.87$~mrad \\
-$\max_t \|\tau(t)\|_\infty$ (picco su $q_1$) & $4226.2$~Nm & $4149.7$~Nm \\
+$\max_t \|e_p(t)\|$ (rispetto a $p_d$) & $3.01$~mm & $1.75$~mm \\
+$\max_t \|e_\phi(t)\|$ (rispetto a $\phi_d$) & $5.94$~mrad & $2.87$~mrad \\
+$\max_t \|\tau(t)\|$ (picco su $q_1$) & $4226.2$~Nm & $4149.7$~Nm \\
 \hline
 \end{tabular}
 \caption{Confronto quantitativo tra PD con compensazione di gravit\`a e controllo a dinamica inversa.}
@@ -96,10 +99,12 @@ $\max_t \|\tau(t)\|_\infty$ (picco su $q_1$) & $4226.2$~Nm & $4149.7$~Nm \\
 \subsection{Risultati del controllo PD + compensazione della gravit\`a}
 \label{subsec:hw3-res-pdcg}
 
-Le Figure~\ref{fig:hw3-pdcg-giunti}--\ref{fig:hw3-pdcg-traj3d} mostrano l'andamento delle grandezze principali per il controllore PD con compensazione di gravit\`a con $\omega_n = 100$~rad/s. Grazie alla scalatura sulle inerzie $b_0$ e all'elevata banda scelta, il manipolatore completa l'intero compito (saluto, presa del cappello, rilascio sulla testa del pupazzo e rientro) rispettando tutti e~7 i limiti articolari, con errore massimo ai giunti pari a $5.124$~mrad (circa $0.29^\circ$, sul giunto~6) ed errore massimo di posizione dell'end-effector pari a $3.01$~mm.
+Le Figure~\ref{fig:hw3-pdcg-giunti}--\ref{fig:hw3-pdcg-traj3d} mostrano l'andamento delle grandezze principali per il controllore PD con compensazione di gravit\`a con $\omega_n = 100$~rad/s. Grazie alla scalatura sulle inerzie $b_0$ e all'elevata banda scelta, il manipolatore completa l'intero compito rispettando tutti e~7 i limiti articolari, con errore massimo ai giunti pari a $5.124$~mrad (circa $0.29^\circ$, sul giunto~6) ed errore massimo di posizione dell'end-effector pari a $3.01$~mm.
 
-I picchi di errore residuo restano comunque concentrati nei tratti dinamicamente pi\`u rapidi (come il trasporto del cappello sulla testa del pupazzo per $t \in [6.5,\ 8.0]$~s e il rientro), dove il controllore PD deve generare le coppie inerziali e di attrito tramite la sola azione in retroazione ($e_q \approx \tau_{\text{din}} / K_P$). Nei punti di presa ($t = 6.5$~s), rilascio ($t = 8.0$~s) e nella fase di sosta finale ($t \in [9.0,\ 10.0]$~s), dove $\dot{q}_d \to 0$ e $\ddot{q}_d \to 0$, la compensazione esatta di $g(q)$ riporta l'errore prossimo a zero.
+\noindent
+I picchi di errore residuo restano comunque concentrati nei tratti dinamicamente pi\`u rapidi (come il trasporto del cappello sulla testa del pupazzo per $t \in [6.5,\ 8.0]$~s e il rientro). Nei punti di presa ($t = 6.5$~s), rilascio ($t = 8.0$~s) e nella fase di sosta finale ($t \in [9.0,\ 10.0]$~s), dove $\dot{q}_d \to 0$ e $\ddot{q}_d \to 0$, l'errore torna prossimo a zero.
 
+\vspace{2cm}
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.95\textwidth]{"images/[PD_CG] Spazio dei Giunti - Inseguimento e Limiti.png"}
@@ -109,14 +114,14 @@ I picchi di errore residuo restano comunque concentrati nei tratti dinamicamente
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.95\textwidth]{"images/[PD_CG] Spazio dei Giunti - Errori di Inseguimento.png"}
+\includegraphics[width=0.9\textwidth]{"images/[PD_CG] Spazio dei Giunti - Errori di Inseguimento.png"}
 \caption[PD + Gravit\`a: errori nello spazio dei giunti]{Controllo PD + gravit\`a: errori di posizione $e_q = q_d - q$, errori di velocit\`a $e_{\dot{q}} = \dot{q}_d - \dot{q}$ e norma euclidea $\|e_q\|_2$.}
 \label{fig:hw3-pdcg-errori}
 \end{figure}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.95\textwidth]{"images/[PD_CG] Coppie di Controllo ai Giunti.png"}
+\includegraphics[width=0.85\textwidth]{"images/[PD_CG] Coppie di Controllo ai Giunti.png"}
 \caption[PD + Gravit\`a: coppie di controllo ai giunti]{Controllo PD + gravit\`a: andamento delle coppie $\tau(t)$, separate tra giunti prossimali (1--4) e polso (5--7) per leggibilit\`a di scala.}
 \label{fig:hw3-pdcg-coppie}
 \end{figure}
@@ -130,7 +135,7 @@ I picchi di errore residuo restano comunque concentrati nei tratti dinamicamente
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.90\textwidth]{"images/[PD_CG] Traiettoria 3D End-Effector.png"}
+\includegraphics[width=0.95\textwidth]{"images/[PD_CG] Traiettoria 3D End-Effector.png"}
 \caption[PD + Gravit\`a: traiettoria 3D dell'end-effector]{Controllo PD + gravit\`a ($\omega_n = 100$~rad/s): traiettoria 3D effettiva rispetto al riferimento $x_d$ (tratteggiato), seguita con errore massimo di posizione pari a $3.01$~mm.}
 \label{fig:hw3-pdcg-traj3d}
 \end{figure}
@@ -138,10 +143,12 @@ I picchi di errore residuo restano comunque concentrati nei tratti dinamicamente
 \subsection{Risultati del controllo a dinamica inversa}
 \label{subsec:hw3-res-di}
 
-Le Figure~\ref{fig:hw3-di-giunti}--\ref{fig:hw3-di-traj3d} riportano i risultati ottenuti con il controllo a dinamica inversa. Partendo con condizione iniziale esatta ($q(0) = q_d(0)$, $\dot{q}(0) = \dot{q}_d(0)$) e in assenza di incertezze parametriche sul modello dinamico, la cancellazione esatta dei termini $B(q)$ e $n(q,\dot{q})$ mantiene l'errore nello spazio dei giunti all'ordine della precisione di macchina ($\sim 10^{-16}$~rad, come visibile dai gradini di quantizzazione a $\pm 2.22 \times 10^{-16}$~rad in Figura~\ref{fig:hw3-di-errori}).
+Le Figure~\ref{fig:hw3-di-giunti}--\ref{fig:hw3-di-traj3d} riportano i risultati ottenuti con il controllo a dinamica inversa. In assenza di incertezze parametriche sul modello dinamico la cancellazione esatta dei termini $B(q)$ e $n(q,\dot{q})$ mantiene l'errore nello spazio dei giunti all'ordine della precisione di macchina ($\sim 10^{-16}$~rad, come visibile dai gradini in Figura~\ref{fig:hw3-di-errori}).
 
-Di conseguenza, la traiettoria effettiva nello spazio operativo (Figure~\ref{fig:hw3-di-op} e~\ref{fig:hw3-di-traj3d}) coincide con quella pianificata nell'Homework~2, conservandone il solo errore residuo introdotto dall'inversione cinematica ($\max \|e_p\| = 1.75$~mm). Si osserva inoltre che l'elevato picco di coppia sul giunto~1 ($\sim 4150$~Nm a $t \approx 7.2$~s) non dipende dai guadagni del controllore, ma direttamente dalla fisica del modello fornito ($B_{11}\ddot{q}_{d,1} \approx 150 \times 27.7\text{ Nm}$).
+\noindent
+Di conseguenza, la traiettoria effettiva nello spazio operativo (Figure~\ref{fig:hw3-di-op} e~\ref{fig:hw3-di-traj3d}) coincide con quella pianificata nell'Homework~2, conservandone il solo errore residuo introdotto dall'inversione cinematica ($\max \|e_p\| = 1.75$~mm). Si osserva inoltre che l'elevato picco di coppia sul giunto~1 ($\sim 4150$~Nm a $t \approx 7.2$~s) non dipende dai guadagni del controllore, ma direttamente dalla fisica del modello.
 
+\vspace{1cm}
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.95\textwidth]{"images/[DI] Spazio dei Giunti - Inseguimento e Limiti.png"}
@@ -151,14 +158,14 @@ Di conseguenza, la traiettoria effettiva nello spazio operativo (Figure~\ref{fig
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.95\textwidth]{"images/[DI] Spazio dei Giunti - Errori di Inseguimento.png"}
+\includegraphics[width=0.9\textwidth]{"images/[DI] Spazio dei Giunti - Errori di Inseguimento.png"}
 \caption[Dinamica Inversa: errori nello spazio dei giunti]{Controllo a dinamica inversa: errori nello spazio dei giunti. Le discontinuit\`a a gradino dell'ordine di $10^{-16}$~rad corrispondono alla precisione di macchina \texttt{double} IEEE-754.}
 \label{fig:hw3-di-errori}
 \end{figure}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.95\textwidth]{"images/[DI] Coppie di Controllo ai Giunti.png"}
+\includegraphics[width=0.85\textwidth]{"images/[DI] Coppie di Controllo ai Giunti.png"}
 \caption[Dinamica Inversa: coppie di controllo ai giunti]{Controllo a dinamica inversa: coppie di controllo ai giunti prossimali (1--4) e al polso (5--7).}
 \label{fig:hw3-di-coppie}
 \end{figure}
@@ -172,7 +179,7 @@ Di conseguenza, la traiettoria effettiva nello spazio operativo (Figure~\ref{fig
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.90\textwidth]{"images/[DI] Traiettoria 3D End-Effector.png"}
+\includegraphics[width=0.95\textwidth]{"images/[DI] Traiettoria 3D End-Effector.png"}
 \caption[Dinamica Inversa: traiettoria 3D dell'end-effector]{Controllo a dinamica inversa: traiettoria 3D effettiva dell'end-effector, perfettamente sovrapposta al riferimento $x_d$.}
 \label{fig:hw3-di-traj3d}
 \end{figure}
@@ -189,14 +196,14 @@ Le Figure~\ref{fig:hw3-conf-norme}--\ref{fig:hw3-conf-coppie} mettono direttamen
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.95\textwidth]{"images/Confronto PD+Gravita vs Dinamica Inversa - Norme Errori.png"}
+\includegraphics[width=0.85\textwidth]{"images/Confronto PD+Gravita vs Dinamica Inversa - Norme Errori.png"}
 \caption[Confronto norme degli errori: PD + Gravit\`a vs Dinamica Inversa]{Confronto tra PD + gravit\`a e dinamica inversa: norma euclidea dell'errore di posizione ai giunti $\|e_q\|_2$ e all'end-effector $\|e_p\|_2$.}
 \label{fig:hw3-conf-norme}
 \end{figure}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.95\textwidth]{"images/Confronto Errori ai Singoli Giunti.png"}
+\includegraphics[width=0.85\textwidth]{"images/Confronto Errori ai Singoli Giunti.png"}
 \caption[Confronto errori ai singoli giunti]{Confronto componente per componente dell'errore di inseguimento ai giunti $e_{q,i} = q_{d,i} - q_i$.}
 \label{fig:hw3-conf-errori}
 \end{figure}
